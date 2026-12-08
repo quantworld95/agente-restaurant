@@ -31,22 +31,22 @@ def validar_mensaje(mensaje: str | None) -> ResultadoValidacion:
         return ResultadoValidacion(
             valido=False,
             motivo="vacio",
-            respuesta="Escribe tu pregunta. Por ejemplo: «¿Cómo está la reputación de Mangos Restaurante?»",
+            respuesta="Escriba su pregunta. Por ejemplo: «¿Cómo está la reputación de Mangos Restaurante?»",
         )
     if len(texto) > config.MAX_CARACTERES:
         return ResultadoValidacion(
             valido=False,
             motivo="muy_largo",
             respuesta=(
-                f"Tu mensaje tiene {len(texto)} caracteres y el máximo es {config.MAX_CARACTERES}. "
-                "Escríbelo más corto, indicando el restaurante y qué quieres saber."
+                f"Su mensaje tiene {len(texto)} caracteres y el máximo es {config.MAX_CARACTERES}. "
+                "Escríbalo más corto, indicando el restaurante y qué quiere saber."
             ),
         )
     if not re.search(r"\w", texto):
         return ResultadoValidacion(
             valido=False,
             motivo="sin_texto",
-            respuesta="No entendí el mensaje. Escribe el nombre del restaurante y qué quieres saber.",
+            respuesta="No entendí el mensaje. Escriba el nombre del restaurante y qué quiere saber.",
         )
     return ResultadoValidacion(valido=True, texto=texto)
 

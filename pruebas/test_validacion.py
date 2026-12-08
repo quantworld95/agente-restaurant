@@ -17,7 +17,7 @@ def test_mensaje_vacio_o_solo_espacios():
         r = validar_mensaje(mensaje)
         assert not r.valido
         assert r.motivo == "vacio"
-        assert "Escribe tu pregunta" in r.respuesta
+        assert "Escriba su pregunta" in r.respuesta
 
 
 def test_mensaje_demasiado_largo():

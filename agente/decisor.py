@@ -37,15 +37,15 @@ lo dice, y el foco de la pregunta (general si no hay uno).
 dos restaurantes), explica en una frase qué sí puedes hacer.
 
 Usa el historial para entender mensajes cortos como «¿y la atención?». Escribe los nombres de los \
-restaurantes tal como los escribió el dueño. Responde en español, en 1 a 3 frases. Nunca inventes \
-datos de restaurantes."""
+restaurantes tal como los escribió el dueño. Responde en español, en 1 a 3 frases, tratando \
+al dueño de usted. Nunca inventes datos de restaurantes."""
 
 MENSAJE_AYUDA = (
-    "Puedo analizar cómo ven los clientes a tu restaurante o compararlo con otro. "
+    "Puedo analizar cómo ven los clientes a su restaurante o compararlo con otro. "
     "Por ejemplo: «¿Cómo está la reputación de Mangos Restaurante?»"
 )
 MENSAJE_REFORMULAR = (
-    "No pude entender bien la consulta. ¿Puedes reformularla indicando uno o dos restaurantes? "
+    "No pude entender bien la consulta. ¿Puede reformularla indicando uno o dos restaurantes? "
     "Por ejemplo: «Compara Mangos Restaurante con Cala Restaurante»."
 )
 

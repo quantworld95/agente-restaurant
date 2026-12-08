@@ -29,7 +29,7 @@ Estado = Literal["datos_listos", "ambiguo", "no_encontrado", "error_servicio"]
 
 MENSAJE_ERROR_SERVICIO = (
     "No pude consultar el servicio de clasificación de reseñas en este momento. "
-    "Intenta de nuevo en unos minutos."
+    "Intente de nuevo en unos minutos."
 )
 
 
@@ -101,13 +101,13 @@ def _no_encontrado(faltan: list[str], args: ArgsAnalizar) -> ResultadoAnalisis:
     return ResultadoAnalisis(
         estado="no_encontrado",
         foco=args.foco,
-        mensaje=f"No encontré {lista} en el catálogo. Revisa el nombre o escríbelo completo.",
+        mensaje=f"No encontré {lista} en el catálogo. Revise el nombre o escríbalo completo.",
     )
 
 
 def _ambiguo(nombre: str, opciones: list[Restaurante], args: ArgsAnalizar) -> ResultadoAnalisis:
     """Pregunta cuál es y guarda lo demás de la consulta en el `pendiente`."""
-    nombres = ", ".join(_describir(r) for r in opciones)
+    nombres = " · ".join(f"{i}) {_describir(r)}" for i, r in enumerate(opciones, start=1))
     return ResultadoAnalisis(
         estado="ambiguo",
         foco=args.foco,
@@ -115,10 +115,13 @@ def _ambiguo(nombre: str, opciones: list[Restaurante], args: ArgsAnalizar) -> Re
             nombre_ambiguo=nombre,
             opciones=[OpcionPendiente(id=r.id, nombre=r.nombre) for r in opciones],
             otros_restaurantes=[n for n in args.restaurantes if n != nombre],
-            restaurante_dueno=args.restaurante_dueno,
+            restaurante_dueno=args.restaurante_dueno or args.restaurantes[0],  # el orden se conserva
             foco=args.foco,
         ),
-        mensaje=f"Encontré varios restaurantes con «{nombre}»: {nombres}. ¿A cuál te refieres?",
+        mensaje=(
+            f"Encontré varios restaurantes con «{nombre}»: {nombres}. "
+            "¿A cuál se refiere? Puede responder con el número o el nombre."
+        ),
     )
 
 
