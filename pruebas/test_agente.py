@@ -5,7 +5,6 @@ Catálogo de prueba: «Mangos» coincide con Mangos (101) y Mangos Restaurante (
 """
 
 import json
-import re
 
 import pytest
 
@@ -19,54 +18,9 @@ from agente.agente import (
 )
 from agente.auditoria import Auditoria
 from agente.decisor import MENSAJE_REFORMULAR
-from agente.modelos_reputacion import (
-    Consulta,
-    ExtraccionAspecto,
-    OpcionPendiente,
-    Pendiente,
-    PlanAccion,
-)
-from comun.pruebas import ClienteGuion, respuesta_herramienta, respuesta_texto
-
-RESUMEN = "Sus clientes valoran la comida, pero les molesta la espera."
-
-
-def menciones(aspecto, mensajes):
-    if "Mangos Restaurante" not in mensajes:
-        return []
-    return {
-        "demora": [
-            {"resena": 2, "tipo": "queja", "cita": "Esperamos casi una hora"},
-            {"resena": 8, "tipo": "queja", "cita": "Servicio lento"},
-        ],
-        "comida": [
-            {"resena": 6, "tipo": "elogio", "cita": "La comida rica"},
-            {"resena": 8, "tipo": "elogio", "cita": "la comida rica"},
-        ],
-    }.get(aspecto, [])
-
-
-def guion(decision=None, extraccion=menciones):
-    """`decision` es lo que contesta Haiku en el decisor (texto o pedido de herramienta)."""
-
-    def responder(tipo, mensajes, opciones):
-        if opciones.get("herramientas"):
-            if isinstance(decision, Exception):
-                raise decision
-            return decision
-        esquema = opciones.get("esquema")
-        if esquema is ExtraccionAspecto:
-            aspecto = re.search(r"Tu único aspecto es (\w+)", opciones["sistema"]).group(1)
-            return {"menciones": extraccion(aspecto, mensajes)}
-        if esquema is PlanAccion:
-            return {"acciones": [{"id_problema": "demora", "accion": "Más personal.", "por_que": "Esperas."}]}
-        return respuesta_texto(RESUMEN)
-
-    return ClienteGuion(responder=responder)
-
-
-def pide(*restaurantes, **extra):
-    return respuesta_herramienta("analizar_reputacion", {"restaurantes": list(restaurantes), **extra})
+from agente.modelos_reputacion import Consulta, OpcionPendiente, Pendiente
+from comun.pruebas import ClienteGuion, respuesta_texto
+from pruebas.guiones import RESUMEN, guion, menciones, pide
 
 
 @pytest.fixture
