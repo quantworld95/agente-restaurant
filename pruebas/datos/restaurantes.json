@@ -1,0 +1,56 @@
+[
+  {
+    "id": 101,
+    "nombre": "Mangos",
+    "distrito": "Miraflores",
+    "tipos": ["Peruana"],
+    "resenas": [
+      {"texto": "Todo excelente, volveremos."},
+      {"texto": "Normal, nada especial."}
+    ]
+  },
+  {
+    "id": 102,
+    "nombre": "Mangos Restaurante",
+    "distrito": "Miraflores",
+    "tipos": ["Peruana", "Mariscos"],
+    "resenas": [
+      {"texto": "El lomo saltado estaba buenísimo y la vista al mar es increíble."},
+      {"texto": "Esperamos casi una hora por los platos."},
+      {"texto": "El mozo nos atendió de mala gana.\nNo volvemos."},
+      {"texto": "!!! ???"},
+      {"texto": "   Muy caro para lo poco que sirven.   "},
+      {"texto": "La comida rica, el ambiente agradable."},
+      {"texto": "Fuimos un martes por la noche."},
+      {"texto": "Servicio lento pero la comida rica."}
+    ]
+  },
+  {
+    "id": 201,
+    "nombre": "Cala",
+    "distrito": "Barranco",
+    "tipos": ["Mediterránea"],
+    "resenas": [
+      {"texto": "La atención fue amable."}
+    ]
+  },
+  {
+    "id": 202,
+    "nombre": "Cala Restaurante",
+    "distrito": "Barranco",
+    "tipos": ["Peruana"],
+    "resenas": [
+      {"texto": "El ceviche excelente."},
+      {"texto": "El baño estaba sucio."}
+    ]
+  },
+  {
+    "id": 301,
+    "nombre": "Cebicheria La Mar",
+    "distrito": "Miraflores",
+    "tipos": ["Mariscos"],
+    "resenas": [
+      {"texto": "Ceviche rico."}
+    ]
+  }
+]
