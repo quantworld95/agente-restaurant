@@ -44,6 +44,14 @@ pytest
 ```
 
 No usan red ni llave: el modelo se reemplaza por `ClienteGuion` y la API por un doble.
+Los 8 casos de prueba del enunciado están en `pruebas/test_casos_agente.py` y se explican en
+[docs/casos_de_prueba.md](docs/casos_de_prueba.md).
+
+Evaluación en vivo del decisor (usa la llave; ≈ USD 0.005 por pasada de 28 frases):
+
+```bash
+python evaluacion/evaluar_decisor.py --veces 3
+```
 
 ## Atribución
 

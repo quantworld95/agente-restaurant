@@ -585,7 +585,7 @@ Cada fase termina con algo que se puede **probar**. Si no pasa, no se avanza.
 | **F5 · Compuerta** | Número de reseña válido, cita literal, mínimo 2 menciones; detener si no queda nada | `compuertas.py` | Se descartan la cita inventada y el aspecto con 1 mención; si no queda nada, se detiene |
 | **F6 · Cadena completa** | Ordenar/comparar + foco (código) → plan (Sonnet) → resumen (Haiku) → plantilla | `pasos_reputacion.py`, `cadena.py`, `plantilla.py` | `test_cadena` produce el informe esperado para 1 y 2 restaurantes |
 | **F7 · Orquestador y auditoría** | Unir todo en `agente.py`; manejar el `pendiente`; log JSONL con ruta, API, pasos, errores y costo | `agente.py`, `auditoria.py`, `main.py` | `main.py` corre las frases de ejemplo y cada ejecución deja su línea, también las fallidas |
-| **F8 · Matriz de casos** | Los 8 casos de la sección 12, reproducibles y sin red | `test_casos_agente.py` | Todos pasan con `pytest` |
+| **F8 · Matriz de casos** | Los 8 casos de la sección 12, reproducibles y sin red; evaluación en vivo del decisor con las frases de la sección 12 | `test_casos_agente.py`, `evaluacion/evaluar_decisor.py`, `docs/casos_de_prueba.md` | Todos pasan con `pytest`; la evaluación reporta rutas y argumentos correctos |
 | **F9 · API y frontend** | FastAPI `:8001` con CORS; pestaña "Agente" en el frontend base (historial ≤ 6 + `pendiente`); copia de referencia en `frontend/` | `api.py`, `Agente.jsx` (base + copia) | Desde la web se puede preguntar, ver el informe y resolver un ambiguo |
 | **F10 · Entrega** | Corridas reales con los modelos, informe, diagramas, README, guion de defensa | `docs/`, `README.md` | Las 3 apps corriendo y demo ensayada en ≤ 4 min |
 
