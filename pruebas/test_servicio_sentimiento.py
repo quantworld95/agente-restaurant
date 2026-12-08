@@ -149,3 +149,36 @@ def test_cada_llamada_queda_registrada(servicio):
     ]
     assert servicio.registro[0].resumen == "5 restaurantes"
     assert servicio.registro[2].resumen == "7 clasificadas, 1 descartadas"
+
+
+def test_formato_inesperado_queda_registrado_como_error():
+    def rara(peticion):
+        return httpx.Response(200, json={"otra_cosa": []})  # sin "restaurantes"
+
+    servicio = ServicioSentimiento(url_base="http://api-falsa", transporte=httpx.MockTransport(rara))
+
+    with pytest.raises(ErrorServicio, match="formato inesperado"):
+        servicio.buscar("Mangos")
+    assert len(servicio.registro) == 1  # una sola entrada, completa
+    assert servicio.registro[0].ok is False
+    assert "KeyError" in servicio.registro[0].error
+
+
+def test_clasificacion_que_no_cuadra_queda_registrada_como_error():
+    def desfasada(peticion):
+        if peticion.method == "GET":
+            return httpx.Response(200, json={"resenas": [{"texto": "una reseña"}]})
+        return httpx.Response(200, json={"resultados": [{"texto": "otra reseña", "clase": "positivo"}]})
+
+    servicio = ServicioSentimiento(url_base="http://api-falsa", transporte=httpx.MockTransport(desfasada))
+
+    with pytest.raises(ErrorServicio, match="emparejar"):
+        servicio.analizar(MANGOS_RESTAURANTE)
+    assert servicio.registro[-1].endpoint == "POST /predict/batch"
+    assert servicio.registro[-1].ok is False
+
+
+def test_se_puede_usar_con_with_y_cierra_la_conexion(api_falsa):
+    with ServicioSentimiento(url_base="http://api-falsa", transporte=httpx.MockTransport(api_falsa)) as s:
+        assert s.buscar("Mangos Restaurante")
+    assert s._http.is_closed

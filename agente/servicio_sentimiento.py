@@ -23,11 +23,14 @@ import io
 import time
 import unicodedata
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass
+from typing import Any, Callable, TypeVar
 
 import httpx
 
 from agente import config
+
+T = TypeVar("T")
 
 CLASES = ("negativo", "neutro", "positivo")
 MAX_CARACTERES_API = 2000  # la API recorta cada reseña a este largo antes de clasificar
@@ -78,9 +81,9 @@ class ResenasClasificadas:
         return {clase: round(100 * n / total, 1) for clase, n in self.conteo.items()}
 
 
-@dataclass
+@dataclass(frozen=True)
 class LlamadaApi:
-    """Una llamada a la API, para la auditoría."""
+    """Una llamada a la API, para la auditoría. Se registra una sola vez, ya completa."""
 
     endpoint: str
     ok: bool
@@ -101,8 +104,36 @@ def _clave_texto(texto: str) -> str:
     return texto.strip()[:MAX_CARACTERES_API]
 
 
+def _describir_falla(error: Exception) -> tuple[str, str]:
+    """(detalle para la auditoría, mensaje de ErrorServicio) según el tipo de falla."""
+    if isinstance(error, httpx.TimeoutException):
+        return f"tiempo agotado: {error}", "La API de sentimiento tardó demasiado en responder."
+    if isinstance(error, httpx.HTTPStatusError):
+        detalle = f"HTTP {error.response.status_code}"
+        return detalle, f"La API de sentimiento respondió con error ({detalle})."
+    if isinstance(error, httpx.HTTPError):
+        return f"sin conexión: {error}", "No se pudo conectar con la API de sentimiento."
+    # KeyError, TypeError, ValueError: JSON inválido o campos que no están donde se esperan
+    return (
+        f"formato inesperado: {type(error).__name__}: {error}",
+        "La API de sentimiento devolvió una respuesta con formato inesperado.",
+    )
+
+
+def _archivo_csv(textos: list[str]) -> bytes:
+    """CSV entrecomillado con una columna `texto` (las reseñas con saltos de línea no se parten)."""
+    archivo = io.StringIO()
+    escritor = csv.writer(archivo, quoting=csv.QUOTE_ALL)
+    escritor.writerow(["texto"])
+    escritor.writerows([t] for t in textos)
+    return archivo.getvalue().encode("utf-8")
+
+
 class ServicioSentimiento:
-    """Habla con la API del primer parcial. Guarda un registro de cada llamada para la auditoría."""
+    """Habla con la API del primer parcial. Guarda un registro de cada llamada para la auditoría.
+
+    Se puede usar con `with ServicioSentimiento() as servicio:` para cerrar la conexión al terminar.
+    """
 
     def __init__(
         self,
@@ -120,52 +151,53 @@ class ServicioSentimiento:
 
     # ------------------------------------------------------------------ HTTP
 
-    def _pedir(self, metodo: str, ruta: str, **kwargs) -> dict | list:
-        """Hace la petición, la registra y convierte cualquier falla en ErrorServicio."""
+    def _pedir(
+        self,
+        metodo: str,
+        ruta: str,
+        procesar: Callable[[Any], T],
+        resumir: Callable[[T], str],
+        **kwargs: Any,
+    ) -> T:
+        """Hace la petición, procesa el JSON y registra la llamada UNA vez, ya completa.
+
+        Toda falla (red, tiempo, HTTP, JSON o formato al procesar) se registra como error y se
+        convierte en ErrorServicio.
+        """
         inicio = time.perf_counter()
         endpoint = f"{metodo} {ruta}"
         try:
             respuesta = self._http.request(metodo, ruta, **kwargs)
             respuesta.raise_for_status()
-            datos = respuesta.json()
-        except httpx.TimeoutException as e:
-            self._registrar(endpoint, inicio, error=f"tiempo agotado: {e}")
-            raise ErrorServicio("La API de sentimiento tardó demasiado en responder.") from e
-        except httpx.HTTPStatusError as e:
-            detalle = f"HTTP {e.response.status_code}"
+            resultado = procesar(respuesta.json())
+        except ErrorServicio as e:
+            self._registrar(endpoint, inicio, error=str(e))
+            raise
+        except (httpx.HTTPError, KeyError, TypeError, ValueError) as e:
+            detalle, mensaje = _describir_falla(e)
             self._registrar(endpoint, inicio, error=detalle)
-            raise ErrorServicio(f"La API de sentimiento respondió con error ({detalle}).") from e
-        except httpx.HTTPError as e:
-            self._registrar(endpoint, inicio, error=f"sin conexión: {e}")
-            raise ErrorServicio("No se pudo conectar con la API de sentimiento.") from e
-        except ValueError as e:
-            self._registrar(endpoint, inicio, error="respuesta no es JSON")
-            raise ErrorServicio("La API de sentimiento devolvió una respuesta inválida.") from e
-        self._registrar(endpoint, inicio)
-        return datos
+            raise ErrorServicio(mensaje) from e
+        self._registrar(endpoint, inicio, resumen=resumir(resultado))
+        return resultado
 
     def _registrar(self, endpoint: str, inicio: float, resumen: str = "", error: str = "") -> None:
         ms = round((time.perf_counter() - inicio) * 1000)
         self.registro.append(LlamadaApi(endpoint, ok=not error, ms=ms, resumen=resumen, error=error))
-
-    def _resumir_ultima(self, resumen: str) -> None:
-        if self.registro:
-            self.registro[-1].resumen = resumen
 
     # ------------------------------------------------------------ operaciones
 
     def catalogo(self) -> list[Restaurante]:
         """Todos los restaurantes (sin reseñas). Se pide una sola vez por instancia."""
         if self._catalogo is None:
-            datos = self._pedir("GET", "/restaurantes")
-            try:
-                self._catalogo = [
+            self._catalogo = self._pedir(
+                "GET",
+                "/restaurantes",
+                procesar=lambda datos: [
                     Restaurante(id=int(r["id"]), nombre=r["nombre"], distrito=r.get("distrito", ""))
                     for r in datos["restaurantes"]
-                ]
-            except (KeyError, TypeError, ValueError) as e:
-                raise ErrorServicio("El catálogo de restaurantes tiene un formato inesperado.") from e
-            self._resumir_ultima(f"{len(self._catalogo)} restaurantes")
+                ],
+                resumir=lambda catalogo: f"{len(catalogo)} restaurantes",
+            )
         return self._catalogo
 
     def buscar(self, nombre: str) -> list[Restaurante]:
@@ -182,37 +214,33 @@ class ServicioSentimiento:
 
     def resenas(self, id_restaurante: int) -> list[str]:
         """Textos originales de las reseñas, en su orden. El sentimiento precalculado se ignora."""
-        datos = self._pedir("GET", f"/restaurantes/{id_restaurante}")
-        try:
-            textos = [r["texto"] for r in datos["resenas"]]
-        except (KeyError, TypeError) as e:
-            raise ErrorServicio("El detalle del restaurante tiene un formato inesperado.") from e
-        self._resumir_ultima(f"{len(textos)} reseñas")
-        return textos
+        return self._pedir(
+            "GET",
+            f"/restaurantes/{id_restaurante}",
+            procesar=lambda datos: [r["texto"] for r in datos["resenas"]],
+            resumir=lambda textos: f"{len(textos)} reseñas",
+        )
 
     def clasificar(self, textos: list[str]) -> tuple[list[dict | None], str]:
         """Clasifica con `POST /predict/batch`. Devuelve un resultado por texto (None si se descartó)
         y el nombre del modelo usado."""
         if not textos:
             return [], ""
-        archivo = io.StringIO()
-        escritor = csv.writer(archivo, quoting=csv.QUOTE_ALL)
-        escritor.writerow(["texto"])
-        escritor.writerows([t] for t in textos)
-        contenido = archivo.getvalue().encode("utf-8")
 
-        datos = self._pedir(
-            "POST", "/predict/batch", files={"archivo": ("resenas.csv", contenido, "text/csv")}
+        def resumir(resultado: tuple[list[dict | None], str]) -> str:
+            clasificadas = sum(r is not None for r in resultado[0])
+            return f"{clasificadas} clasificadas, {len(textos) - clasificadas} descartadas"
+
+        return self._pedir(
+            "POST",
+            "/predict/batch",
+            procesar=lambda datos: (
+                self._emparejar(textos, datos["resultados"]),
+                datos.get("modelo", ""),
+            ),
+            resumir=resumir,
+            files={"archivo": ("resenas.csv", _archivo_csv(textos), "text/csv")},
         )
-        try:
-            resultados = datos["resultados"]
-            modelo = datos.get("modelo", "")
-            alineados = self._emparejar(textos, resultados)
-        except (KeyError, TypeError) as e:
-            raise ErrorServicio("La clasificación tiene un formato inesperado.") from e
-        clasificadas = sum(r is not None for r in alineados)
-        self._resumir_ultima(f"{clasificadas} clasificadas, {len(textos) - clasificadas} descartadas")
-        return alineados, modelo
 
     @staticmethod
     def _emparejar(textos: list[str], resultados: list[dict]) -> list[dict | None]:
@@ -245,5 +273,13 @@ class ServicioSentimiento:
         ]
         return ResenasClasificadas(restaurante=restaurante, resenas=resenas, modelo=modelo)
 
+    # ------------------------------------------------------------- conexión
+
     def cerrar(self) -> None:
         self._http.close()
+
+    def __enter__(self) -> ServicioSentimiento:
+        return self
+
+    def __exit__(self, *_: object) -> None:
+        self.cerrar()
