@@ -1,0 +1,36 @@
+# Analista de reputación
+
+Agente de IA para **dueños de restaurantes**: analiza la reputación de uno o dos restaurantes a
+partir de sus reseñas, usando el modelo de sentimiento del primer parcial como herramienta, y
+devuelve un informe verificable (porcentajes, quejas y fortalezas por aspecto con citas, resumen y
+plan de mejora).
+
+Patrones: **Tool use**, **Prompt chaining** y **Paralelización**. Diseño completo en
+[PLAN.md](PLAN.md).
+
+> Estado: en construcción (fase F0 · base).
+
+## Puesta en marcha
+
+Requiere Python 3.10 o superior, una llave de Anthropic y la API de sentimiento del primer parcial
+corriendo en `http://localhost:8000`.
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate            # en Linux/Mac: source .venv/bin/activate
+pip install -r requirements.txt
+copy .env.example .env            # y pega tu llave en ANTHROPIC_API_KEY
+```
+
+## Pruebas
+
+```bash
+pytest
+```
+
+No usan red ni llave: el modelo se reemplaza por `ClienteGuion` y la API por un doble.
+
+## Atribución
+
+La carpeta `comun/` (cliente del modelo, herramientas, traza y doble de prueba) se copió del
+repositorio del curso «Patrones de diseño agénticos». El código propio está en `agente/`.

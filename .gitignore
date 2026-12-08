@@ -1,0 +1,16 @@
+# Secretos: nunca se suben
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Registro de ejecuciones del agente (se sube solo un ejemplo en docs/)
+salidas/
+
+# Sistema
+.DS_Store

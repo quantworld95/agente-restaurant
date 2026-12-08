@@ -1,0 +1,15 @@
+# Modelo y estructuras (mismas versiones que el repo del curso)
+anthropic>=2.14,<3
+pydantic>=2.7
+python-dotenv>=1.0
+rich>=13.7
+
+# Llamadas a la API de sentimiento del primer parcial
+httpx>=0.27
+
+# Servidor del agente (:8001)
+fastapi>=0.110
+uvicorn>=0.29
+
+# Pruebas
+pytest>=8.0
