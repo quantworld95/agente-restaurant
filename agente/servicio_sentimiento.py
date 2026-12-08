@@ -275,6 +275,13 @@ class ServicioSentimiento:
 
     # ------------------------------------------------------------- conexión
 
+    def disponible(self) -> bool:
+        """¿Responde la API? (`GET /health`). No se registra: no es parte de ninguna consulta."""
+        try:
+            return self._http.get("/health", timeout=2.0).json().get("status") == "ok"
+        except (httpx.HTTPError, ValueError, AttributeError):
+            return False
+
     def cerrar(self) -> None:
         self._http.close()
 

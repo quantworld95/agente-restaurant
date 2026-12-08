@@ -65,6 +65,9 @@ class ApiFalsa:
         if self.estado:
             return httpx.Response(self.estado, json={"detail": "error forzado"})
 
+        if peticion.method == "GET" and ruta == "/health":
+            return httpx.Response(200, json={"status": "ok", "modelo": "modelo-falso"})
+
         if peticion.method == "GET" and ruta == "/restaurantes":
             lista = [{k: v for k, v in r.items() if k != "resenas"} for r in self.catalogo.values()]
             return httpx.Response(200, json={"total": len(lista), "restaurantes": lista})
