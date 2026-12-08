@@ -30,6 +30,7 @@ from agente.extractores import CacheExtraccion
 from agente.herramientas_reputacion import ejecutar_analisis
 from agente.modelos_reputacion import ArgsAnalizar, Consulta, OpcionPendiente, Pendiente
 from agente.pasos_reputacion import EntradaCadena, ejecutar_cadena
+from agente.plantilla import datos_informe
 from agente.servicio_sentimiento import Restaurante, ServicioSentimiento, normalizar_nombre
 from agente.validacion import recortar_historial, validar_mensaje
 
@@ -51,6 +52,7 @@ class RespuestaAgente(BaseModel):
     markdown: str
     motivo: str | None = None
     pendiente: Pendiente | None = None  # solo si tipo = pregunta: el frontend lo reenvía
+    datos: dict[str, Any] | None = None  # el informe estructurado, para dibujarlo en la web
     id_ejecucion: str = ""
     ejecucion: dict[str, Any] = Field(default_factory=dict)  # la misma línea de la auditoría
 
@@ -191,13 +193,13 @@ class Analista:
         }
 
         try:
-            tipo, texto, motivo, pendiente = await self._atender(consulta, ej)
+            tipo, texto, motivo, pendiente, datos = await self._atender(consulta, ej)
         except LimiteLlamadas as e:
             ej.errores.append(f"limite_llamadas: {e}")
-            tipo, texto, motivo, pendiente = "error", MENSAJE_LIMITE, "limite_llamadas", None
+            tipo, texto, motivo, pendiente, datos = "error", MENSAJE_LIMITE, "limite_llamadas", None, None
         except Exception as e:  # noqa: BLE001 — cualquier falla se informa y se audita
             ej.errores.append(f"{type(e).__name__}: {e}")
-            tipo, texto, motivo, pendiente = "error", MENSAJE_ERROR_INTERNO, "error_interno", None
+            tipo, texto, motivo, pendiente, datos = "error", MENSAJE_ERROR_INTERNO, "error_interno", None, None
             self.traza.observacion(f"{type(e).__name__}: {e}", es_error=True)
 
         ej.anotar_api(self.servicio.registro[api_antes:])
@@ -210,19 +212,20 @@ class Analista:
             markdown=texto,
             motivo=motivo,
             pendiente=pendiente,
+            datos=datos,
             id_ejecucion=ej.id_ejecucion,
             ejecucion=ej.a_dict(),
         )
 
     async def _atender(
         self, consulta: Consulta, ej: Ejecucion
-    ) -> tuple[TipoRespuesta, str, str | None, Pendiente | None]:
+    ) -> tuple[TipoRespuesta, str, str | None, Pendiente | None, dict[str, Any] | None]:
         # ① validar: sin LLM ni API
         validacion = validar_mensaje(consulta.mensaje)
         if not validacion.valido:
             ej.entrada["validacion"] = validacion.motivo
             self.traza.nota("Entrada inválida:", validacion.motivo or "", estilo="red")
-            return "texto", validacion.respuesta or "", "entrada_invalida", None
+            return "texto", validacion.respuesta or "", "entrada_invalida", None, None
         mensaje = validacion.texto
         self.traza.entrada(mensaje)
         cliente = ClienteConTope(self.cliente, self.tope)
@@ -237,7 +240,7 @@ class Analista:
                 self.traza.pensamiento(pensamiento)
             self.traza.nota("Ruta:", decision.ruta + (f" ({decision.motivo})" if decision.motivo else ""))
             if decision.ruta == "respuesta_directa" or decision.args is None:
-                return "texto", decision.texto, decision.motivo, None
+                return "texto", decision.texto, decision.motivo, None, None
             args = decision.args
 
         # ④ la herramienta: buscar y clasificar con la API del primer parcial
@@ -248,7 +251,7 @@ class Analista:
                 ej.errores.append(f"{resultado.estado}: {resultado.error}")
             self.traza.observacion(resultado.mensaje, es_error=resultado.estado == "error_servicio")
             tipo: TipoRespuesta = {"ambiguo": "pregunta", "error_servicio": "error"}.get(resultado.estado, "texto")
-            return tipo, resultado.mensaje, resultado.motivo, resultado.pendiente
+            return tipo, resultado.mensaje, resultado.motivo, resultado.pendiente, None
         self.traza.observacion(
             " · ".join(f"{d.restaurante.nombre}: {len(d.clasificadas)} reseñas clasificadas" for d in resultado.restaurantes)
         )
@@ -257,7 +260,8 @@ class Analista:
         entrada = EntradaCadena(resultado.restaurantes, resultado.foco, mensaje)
         informe = await ejecutar_cadena(cliente, entrada, self.traza, self.cache)
         ej.anotar_informe(informe)
-        return ("informe" if informe.completo else "informe_parcial"), informe.markdown, informe.motivo or None, None
+        tipo_informe: TipoRespuesta = "informe" if informe.completo else "informe_parcial"
+        return tipo_informe, informe.markdown, informe.motivo or None, None, datos_informe(informe)
 
     def _desde_pendiente(
         self, pendiente: Pendiente | None, mensaje: str, ej: Ejecucion

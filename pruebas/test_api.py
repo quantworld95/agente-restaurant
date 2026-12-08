@@ -27,6 +27,8 @@ def test_post_agente_devuelve_informe_y_ejecucion(cliente_http):
     assert datos["markdown"].startswith("# Reputación de Mangos Restaurante")
     assert datos["ejecucion"]["id_ejecucion"] == datos["id_ejecucion"]
     assert datos["ejecucion"]["costo"]["llamadas_modelo"] == 9
+    assert datos["datos"]["tipo"] == "individual"
+    assert datos["datos"]["restaurantes"][0]["nombre"] == "Mangos Restaurante"
 
 
 def test_flujo_ambiguo_con_el_pendiente_que_reenvia_el_frontend(cliente_http):
@@ -46,6 +48,7 @@ def test_mensaje_largo_no_da_422_sino_respuesta_del_agente(cliente_http):
         r = http.post("/agente", json={"mensaje": "x" * 600})
     assert r.status_code == 200
     assert r.json()["motivo"] == "entrada_invalida"
+    assert r.json()["datos"] is None  # sin informe: la web muestra el texto
 
 
 def test_cuerpo_mal_formado_da_422(cliente_http):

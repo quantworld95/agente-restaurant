@@ -123,6 +123,7 @@ class Turno(BaseModel):
 class OpcionPendiente(BaseModel):
     id: int
     nombre: str
+    distrito: str = ""  # solo para mostrarlo en la web
 
 
 class Pendiente(BaseModel):

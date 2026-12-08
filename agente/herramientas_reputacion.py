@@ -113,7 +113,7 @@ def _ambiguo(nombre: str, opciones: list[Restaurante], args: ArgsAnalizar) -> Re
         foco=args.foco,
         pendiente=Pendiente(
             nombre_ambiguo=nombre,
-            opciones=[OpcionPendiente(id=r.id, nombre=r.nombre) for r in opciones],
+            opciones=[OpcionPendiente(id=r.id, nombre=r.nombre, distrito=r.distrito) for r in opciones],
             otros_restaurantes=[n for n in args.restaurantes if n != nombre],
             restaurante_dueno=args.restaurante_dueno or args.restaurantes[0],  # el orden se conserva
             foco=args.foco,

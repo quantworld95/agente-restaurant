@@ -167,3 +167,47 @@ def test_singular_y_plural_en_los_conteos(mangos, cala):
 
     md = correr(guion(una_queja, plan_ids=("demora",)), [mangos, cala]).markdown
     assert "| Precio | -1 (0 elogios / 1 queja) |" in md
+
+
+# ------------------------------------------------- datos para la web (F9)
+
+from agente.plantilla import datos_informe  # noqa: E402
+
+
+def test_datos_individual_para_la_web(mangos):
+    d = datos_informe(correr(guion(), [mangos], foco="demora"))
+    assert d["tipo"] == "individual" and d["comparacion"] is None
+    [r] = d["restaurantes"]
+    assert r["nombre"] == "Mangos Restaurante" and r["resenas"] == 7
+    assert r["porcentajes"] == mangos.porcentajes
+    assert d["resumen"] == RESUMEN
+    assert d["aspectos"][0] == {"aspecto": "demora", "nombre": "Demora", "quejas": 2, "elogios": 0,
+                                "sin_datos": False, "foco": True}
+    assert d["quejas"] == [{"aspecto": "demora", "nombre": "Demora", "n": 2,
+                            "citas": ["Esperamos casi una hora", "Servicio lento"]}]
+    assert [f["aspecto"] for f in d["fortalezas"]] == ["comida"]
+    assert d["plan"]["titulo"] == "Plan de mejora"
+    assert [a["aspecto"] for a in d["plan"]["acciones"]] == ["demora"]  # «precio» lo quitó la compuerta
+    assert any("descart" in a for a in d["avisos"])
+
+
+def test_datos_comparacion_para_la_web(mangos, cala):
+    d = datos_informe(correr(guion(plan_ids=("demora",)), [mangos, cala], foco="demora"))
+    c = d["comparacion"]
+    assert d["tipo"] == "comparacion" and len(d["restaurantes"]) == 2
+    assert c["dueno"] == "Mangos Restaurante" and c["otro"] == "Cala Restaurante"
+    assert c["ganador"] in (None, "Mangos Restaurante", "Cala Restaurante")
+    demora = c["filas"][0]
+    assert demora["aspecto"] == "demora" and demora["foco"] and demora["mejor"] == "otro"
+    assert demora["dueno"] == {"balance": -2, "elogios": 0, "quejas": 2}
+    assert c["desventajas"] == [{"aspecto": "demora", "nombre": "Demora", "evidencia": "quejas_dueno",
+                                 "citas": ["Esperamos casi una hora", "Servicio lento"]}]
+    assert d["plan"]["titulo"] == "Qué aprender de Cala Restaurante"
+
+
+def test_datos_parcial_para_la_web(mangos):
+    d = datos_informe(correr(guion(extraccion=lambda aspecto: []), [mangos]))
+    assert d["tipo"] == "parcial"
+    assert d["restaurantes"][0]["porcentajes"] == mangos.porcentajes
+    assert d["mensaje"] == MENSAJE_SIN_HALLAZGOS
+    assert "plan" not in d

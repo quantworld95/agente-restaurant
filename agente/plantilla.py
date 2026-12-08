@@ -101,15 +101,25 @@ def _tabla_individual(tabla: TablaAspectos, orden: list[str]) -> list[str]:
     return lineas
 
 
-def _plan(plan: list[Accion], prior: Priorizacion) -> list[str]:
-    if not plan:
-        return []
-    titulo = {
+def titulo_plan(prior: Priorizacion) -> str:
+    return {
         "queja": "Plan de mejora",
         "desventaja": f"Qué aprender de {prior.comparacion.otro}" if prior.comparacion else "Plan de mejora",
         "elogio": "Cómo mantener sus fortalezas",
     }.get(prior.tipo_plan, "Plan de mejora")
-    lineas = ["", f"## {titulo}"]
+
+
+def evidencia_del_otro(tablas: list[TablaAspectos], aspecto: str) -> tuple[str, list]:
+    """Por qué el otro gana un aspecto: lo que le elogian; si no hay elogios, las quejas del dueño."""
+    if elogios := tablas[1].filas[aspecto].elogios:
+        return "elogios_otro", elogios
+    return "quejas_dueno", tablas[0].filas[aspecto].quejas
+
+
+def _plan(plan: list[Accion], prior: Priorizacion) -> list[str]:
+    if not plan:
+        return []
+    lineas = ["", f"## {titulo_plan(prior)}"]
     for i, a in enumerate(plan, start=1):
         nombre = NOMBRE_ASPECTO.get(a.id_problema, a.id_problema).capitalize()
         lineas += [f"{i}. **{nombre}:** {a.accion}", f"   _Por qué:_ {a.por_que}"]
@@ -161,10 +171,10 @@ def _comparacion(ctx: Contexto) -> list[str]:
         return " · ".join(f"«{m.cita}»" for m in menciones[:2])
 
     def por_que_gana_otro(aspecto: str) -> str:
-        """Lo que elogian del otro; si no hay elogios, su ventaja son las quejas del dueño."""
-        if elogios := tablas[1].filas[aspecto].elogios:
-            return f"lo que elogian de {c.otro}: {citas(elogios)}"
-        return f"sus clientes se quejan: {citas(tablas[0].filas[aspecto].quejas)}"
+        tipo, menciones = evidencia_del_otro(tablas, aspecto)
+        if tipo == "elogios_otro":
+            return f"lo que elogian de {c.otro}: {citas(menciones)}"
+        return f"sus clientes se quejan: {citas(menciones)}"
 
     filas = {f.aspecto: f for f in c.filas}
     lineas = [
@@ -235,3 +245,125 @@ def armar_informe(entrada: EntradaCadena, resultado: ResultadoCadena) -> Informe
         motivo=resultado.motivo_corte,
         cadena=resultado,
     )
+
+
+# ------------------------------------------------- datos para la web (F9)
+#
+# Lo mismo que el markdown, pero estructurado: la pestaña «Agente» lo dibuja con colores
+# (barras de sentimiento, quejas en rojo, fortalezas en verde, plan en azul). No calcula nada
+# nuevo: toma lo que ya dejó la cadena.
+
+CITAS_WEB = 3
+
+
+def _restaurante_web(datos: ResenasClasificadas) -> dict[str, Any]:
+    return {
+        "id": datos.restaurante.id,
+        "nombre": datos.restaurante.nombre,
+        "distrito": datos.restaurante.distrito,
+        "resenas": len(datos.clasificadas),
+        "modelo": datos.modelo,
+        "porcentajes": dict(datos.porcentajes),
+    }
+
+
+def _hallazgo_web(h: Hallazgo) -> dict[str, Any]:
+    return {
+        "aspecto": h.aspecto,
+        "nombre": NOMBRE_ASPECTO[h.aspecto].capitalize(),
+        "n": h.n,
+        "citas": [m.cita for m in h.menciones[:CITAS_WEB]],
+    }
+
+
+def _aspectos_web(tabla: TablaAspectos, orden: list[str], foco: str) -> list[dict[str, Any]]:
+    return [
+        {
+            "aspecto": a,
+            "nombre": NOMBRE_ASPECTO[a].capitalize(),
+            "quejas": tabla.filas[a].n_quejas,
+            "elogios": tabla.filas[a].n_elogios,
+            "sin_datos": tabla.filas[a].sin_datos,
+            "foco": a == foco,
+        }
+        for a in orden
+    ]
+
+
+def _comparacion_web(prior: Priorizacion, tablas: list[TablaAspectos]) -> dict[str, Any]:
+    c = prior.comparacion
+    assert c is not None
+    filas = {f.aspecto: f for f in c.filas}
+    desventajas = []
+    for a in c.desventajas:
+        tipo, menciones = evidencia_del_otro(tablas, a)
+        desventajas.append({
+            "aspecto": a,
+            "nombre": NOMBRE_ASPECTO[a].capitalize(),
+            "evidencia": tipo,
+            "citas": [m.cita for m in menciones[:CITAS_WEB]],
+        })
+    return {
+        "dueno": c.dueno,
+        "otro": c.otro,
+        "veredicto": c.veredicto,
+        "diferencia": c.diferencia,
+        "ganador": None if c.moderada else (c.dueno if c.diferencia > 0 else c.otro),
+        "filas": [
+            {
+                "aspecto": a,
+                "nombre": NOMBRE_ASPECTO[a].capitalize(),
+                "foco": a == prior.foco,
+                "mejor": filas[a].mejor,
+                "dueno": {"balance": filas[a].balance_dueno,
+                          "elogios": tablas[0].filas[a].n_elogios, "quejas": tablas[0].filas[a].n_quejas},
+                "otro": {"balance": filas[a].balance_otro,
+                         "elogios": tablas[1].filas[a].n_elogios, "quejas": tablas[1].filas[a].n_quejas},
+            }
+            for a in prior.orden_aspectos
+        ],
+        "ventajas": [
+            {"aspecto": a, "nombre": NOMBRE_ASPECTO[a].capitalize(),
+             "citas": [m.cita for m in tablas[0].filas[a].elogios[:CITAS_WEB]]}
+            for a in c.ventajas
+        ],
+        "desventajas": desventajas,
+    }
+
+
+def datos_informe(informe: Informe) -> dict[str, Any] | None:
+    """El informe como datos para la web. None si no hay cadena (no debería pasar)."""
+    if informe.cadena is None:
+        return None
+    ctx = informe.cadena.contexto
+    entrada: EntradaCadena = ctx["entrada"]
+    base = {
+        "restaurantes": [_restaurante_web(d) for d in entrada.restaurantes],
+        "foco": entrada.foco,
+        "avisos": list(informe.avisos),
+    }
+    if not informe.completo:
+        verificacion = ctx.get("hallazgos")
+        mensaje = getattr(verificacion, "mensaje", "") or "No se pudo completar el análisis."
+        return {"tipo": "parcial", **base, "mensaje": mensaje}
+
+    prior: Priorizacion = ctx["priorizar"]
+    tablas = ctx["hallazgos"].tablas
+    return {
+        "tipo": "comparacion" if entrada.es_comparacion else "individual",
+        **base,
+        "resumen": ctx["resumen"],
+        "aspectos": _aspectos_web(tablas[0], prior.orden_aspectos, prior.foco),
+        "quejas": [_hallazgo_web(h) for h in prior.quejas],
+        "fortalezas": [_hallazgo_web(h) for h in prior.fortalezas],
+        "plan": {
+            "titulo": titulo_plan(prior),
+            "acciones": [
+                {"aspecto": a.id_problema,
+                 "nombre": NOMBRE_ASPECTO.get(a.id_problema, a.id_problema).capitalize(),
+                 "accion": a.accion, "por_que": a.por_que}
+                for a in ctx["plan_valido"]
+            ],
+        },
+        "comparacion": _comparacion_web(prior, tablas) if entrada.es_comparacion else None,
+    }
