@@ -33,7 +33,10 @@ export default function Agente() {
   const [verRegistro, setVerRegistro] = useState(false)
   const final = useRef(null)
 
-  useEffect(() => final.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }), [mensajes, cargando])
+  // Con llaves: el efecto no debe devolver nada (scrollIntoView devuelve una Promise en Chrome reciente)
+  useEffect(() => {
+    final.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+  }, [mensajes, cargando])
 
   async function enviar(texto) {
     if (cargando) return
