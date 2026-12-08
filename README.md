@@ -11,7 +11,8 @@ partir de sus reseñas y devuelve un informe verificable con:
 Usa como herramienta el modelo de sentimiento del primer parcial.
 
 Patrones: **Tool use**, **Prompt chaining** y **Paralelización**. El diseño completo está en
-[PLAN.md](PLAN.md) y los casos de prueba en [docs/casos_de_prueba.md](docs/casos_de_prueba.md).
+[PLAN.md](PLAN.md), el informe técnico en [docs/informe.md](docs/informe.md) y los casos de
+prueba en [docs/casos_de_prueba.md](docs/casos_de_prueba.md).
 
 ## Proyecto base
 
