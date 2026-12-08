@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { consultarAgente, obtenerEjecuciones } from '../api'
+import InformeAgente from './InformeAgente'
 
 const MAX_CARACTERES = 500
 const MAX_TURNOS = 6
@@ -130,7 +131,8 @@ export default function Agente() {
   )
 }
 
-// Una burbuja del chat. Las del agente muestran el markdown, los botones del ambiguo y el detalle.
+// Una burbuja del chat. Si la respuesta trae `datos`, el informe se dibuja con colores;
+// si no (saludo, pregunta, error), se muestra el texto.
 function Mensaje({ mensaje, onElegir, activo }) {
   if (mensaje.rol === 'dueno') {
     return <div className="burbuja dueno">{mensaje.texto}</div>
@@ -138,18 +140,13 @@ function Mensaje({ mensaje, onElegir, activo }) {
   const r = mensaje.respuesta
   const clase = mensaje.falla || r?.tipo === 'error' ? 'error' : r?.tipo === 'informe_parcial' ? 'parcial' : ''
   return (
-    <div className={`burbuja agente ${clase}`}>
-      {clase === 'error' && <strong>⚠ </strong>}
-      <div className="markdown">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>{mensaje.texto}</ReactMarkdown>
-      </div>
-      {r?.pendiente && activo && (
-        <div className="opciones">
-          {r.pendiente.opciones.map((o, i) => (
-            <button key={o.id} className="chip" onClick={() => onElegir(o.nombre)}>
-              {i + 1}) {o.nombre}
-            </button>
-          ))}
+    <div className={`burbuja agente ${clase} ${r?.datos ? 'con-informe' : ''}`}>
+      {r?.datos ? <InformeAgente datos={r.datos} /> : r?.pendiente ? (
+        <Opciones pendiente={r.pendiente} activo={activo} onElegir={onElegir} />
+      ) : (
+        <div className="markdown">
+          {clase === 'error' && <span className="icono-error">⚠</span>}
+          <ReactMarkdown remarkPlugins={[remarkGfm]}>{mensaje.texto}</ReactMarkdown>
         </div>
       )}
       {r && <Detalle ejecucion={r.ejecucion} />}
@@ -157,7 +154,25 @@ function Mensaje({ mensaje, onElegir, activo }) {
   )
 }
 
-// Progreso mientras el agente trabaja: avanza por los pasos de la cadena
+// Nombre ambiguo: cada opción es un botón grande con su distrito
+function Opciones({ pendiente, activo, onElegir }) {
+  return (
+    <div className="opciones-ambiguo">
+      <p>🔎 Encontré varios restaurantes con «<b>{pendiente.nombre_ambiguo}</b>». ¿A cuál se refiere?</p>
+      <div className="opciones">
+        {pendiente.opciones.map((o, i) => (
+          <button key={o.id} className="opcion" onClick={() => onElegir(o.nombre)} disabled={!activo}>
+            <span className="opcion-numero">{i + 1}</span>
+            <span><b>{o.nombre}</b>{o.distrito && <small>📍 {o.distrito}</small>}</span>
+          </button>
+        ))}
+      </div>
+      {activo && <p className="vacio">También puede escribir el número o el nombre.</p>}
+    </div>
+  )
+}
+
+// Progreso mientras el agente trabaja: los pasos de la cadena, con ✓ en los ya pasados
 function Progreso() {
   const [paso, setPaso] = useState(0)
   useEffect(() => {
@@ -166,7 +181,11 @@ function Progreso() {
   }, [])
   return (
     <div className="burbuja agente progreso">
-      <span className="girando">◐</span> {PASOS[paso]}
+      {PASOS.map((texto, i) => (
+        <div key={texto} className={i < paso ? 'hecho' : i === paso ? 'actual' : 'pendiente'}>
+          {i < paso ? '✓' : i === paso ? <span className="girando">◐</span> : '○'} {texto}
+        </div>
+      ))}
     </div>
   )
 }
@@ -191,14 +210,14 @@ function Detalle({ ejecucion: e }) {
   const c = e.compuertas ?? {}
   const p = e.paralelo ?? {}
   const filas = [
-    ['Ruta', d.ruta ? `${d.ruta} (${d.origen})${d.foco && d.foco !== 'general' ? ` · foco ${d.foco}` : ''}` : `entrada ${e.entrada?.validacion}`],
-    e.salida?.motivo && ['Motivo', e.salida.motivo],
-    e.api?.length > 0 && ['API', e.api.map((a) => `${a.endpoint} ${a.ok ? '✓' : '✗'} ${ms(a.ms)} (${a.resumen})`).join(' · ')],
-    e.cadena?.length > 0 && ['Cadena', e.cadena.map((s) => `${s.paso}${s.ms >= 100 ? ` ${ms(s.ms)}` : ''}`).join(' → ')],
-    p.extractores !== undefined && ['Paralelo', paralelo(p)],
-    c.hallazgos !== undefined && ['Compuertas', `${c.hallazgos} hallazgos · ${c.descartes?.length ?? 0} citas descartadas · ${c.acciones_plan} acciones válidas${c.corte ? ` · corte: ${c.corte}` : ''}`],
-    ['Costo', `${e.costo?.llamadas_modelo ?? 0} llamadas al modelo · USD ${(e.costo?.costo_usd ?? 0).toFixed(4)} · ${e.segundos} s`],
-    e.errores?.length > 0 && ['Errores', e.errores.join(' · ')],
+    ['🧭 Ruta', d.ruta ? `${d.ruta} (${d.origen})${d.foco && d.foco !== 'general' ? ` · foco ${d.foco}` : ''}` : `entrada ${e.entrada?.validacion}`],
+    e.salida?.motivo && ['🏷 Motivo', e.salida.motivo],
+    e.api?.length > 0 && ['🔧 API', e.api.map((a) => `${a.endpoint} ${a.ok ? '✓' : '✗'} ${ms(a.ms)} (${a.resumen})`).join(' · ')],
+    e.cadena?.length > 0 && ['⛓ Cadena', e.cadena.map((s) => `${s.paso}${s.ms >= 100 ? ` ${ms(s.ms)}` : ''}`).join(' → ')],
+    p.extractores !== undefined && ['⚡ Paralelo', paralelo(p)],
+    c.hallazgos !== undefined && ['🛡 Compuertas', `${c.hallazgos} hallazgos · ${c.descartes?.length ?? 0} citas descartadas · ${c.acciones_plan} acciones válidas${c.corte ? ` · corte: ${c.corte}` : ''}`],
+    ['💰 Costo', `${e.costo?.llamadas_modelo ?? 0} llamadas al modelo · USD ${(e.costo?.costo_usd ?? 0).toFixed(4)} · ${e.segundos} s`],
+    e.errores?.length > 0 && ['❌ Errores', e.errores.join(' · ')],
   ].filter(Boolean)
   return (
     <details className="detalle">
