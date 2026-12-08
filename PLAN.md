@@ -464,15 +464,22 @@ agenteRestaurant/                     ← repo individual de entrega
 │   ├── test_cadena.py
 │   └── test_casos_agente.py          ← matriz de casos del enunciado
 │
+├── frontend/                         ← COPIA DE REFERENCIA (aquí no se ejecuta)
+│   ├── Agente.jsx                    la pestaña "Agente", idéntica a la montada en el proyecto base
+│   └── README.md                     cómo montarla: copiar a src/components/ + 2 líneas en App.jsx
+│
 ├── salidas/                          ejecuciones.jsonl (no se sube; se incluye un ejemplo en docs)
 └── docs/
     ├── informe.md                    diagrama, justificación, matriz, declaración de uso de IA
     └── diagramas/                    mermaid / png
 ```
 
-**Frontend:** no va en este repo. En `sentimientoAnalisisv6/frontend` se agrega solo la pestaña
-**Agente**: un componente de chat con el informe y el panel de auditoría, y un servicio que llama a
-`:8001`.
+**Frontend:** hay **una sola** aplicación web, la del proyecto base (`sentimientoAnalisisv6/frontend`,
+`:5173`). Ahí se agrega la pestaña **Agente** (`components/Agente.jsx` + 2 líneas en `App.jsx`): chat,
+informe y panel de auditoría, que llaman a `:8001`. Las demás pestañas no se tocan.
+
+En este repo, `frontend/Agente.jsx` es solo una **copia de referencia**: no se ejecuta aquí. Está para
+que el repositorio individual contenga todo el código del agente, como pide el enunciado.
 
 | Pieza | Responsabilidad | Patrón |
 |---|---|---|
@@ -561,7 +568,7 @@ Cada fase termina con algo que se puede **probar**. Si no pasa, no se avanza.
 | **F6 · Cadena completa** | Ordenar/comparar + foco (código) → plan (Sonnet) → resumen (Haiku) → plantilla | `pasos_reputacion.py`, `cadena.py`, `plantilla.py` | `test_cadena` produce el informe esperado para 1 y 2 restaurantes |
 | **F7 · Orquestador y auditoría** | Unir todo en `agente.py`; manejar el `pendiente`; log JSONL con ruta, API, pasos, errores y costo | `agente.py`, `auditoria.py`, `main.py` | `main.py` corre las frases de ejemplo y cada ejecución deja su línea, también las fallidas |
 | **F8 · Matriz de casos** | Los 8 casos de la sección 12, reproducibles y sin red | `test_casos_agente.py` | Todos pasan con `pytest` |
-| **F9 · API y frontend** | FastAPI `:8001` con CORS; pestaña "Agente" en React (historial ≤ 6 + `pendiente`) | `api.py`, frontend v6 | Desde la web se puede preguntar, ver el informe y resolver un ambiguo |
+| **F9 · API y frontend** | FastAPI `:8001` con CORS; pestaña "Agente" en el frontend base (historial ≤ 6 + `pendiente`); copia de referencia en `frontend/` | `api.py`, `Agente.jsx` (base + copia) | Desde la web se puede preguntar, ver el informe y resolver un ambiguo |
 | **F10 · Entrega** | Corridas reales con los modelos, informe, diagramas, README, guion de defensa | `docs/`, `README.md` | Las 3 apps corriendo y demo ensayada en ≤ 4 min |
 
 **Orden:** F0 → F1 → F2 → F3 → F4 → F5 → F6 → F7 → F8 → F9 → F10.
@@ -612,7 +619,8 @@ Frases clave:
 ## 16. Pendientes
 
 - [ ] Recibir el formato de casos de prueba que indique el docente y adaptar la sección 12.
-- [ ] Confirmar los endpoints de búsqueda de la API `:8000` (en F1).
+- [x] Endpoints confirmados en F1: `GET /restaurantes` (catálogo; la búsqueda por nombre se hace en
+  el agente), `GET /restaurantes/{id}` (reseñas) y `POST /predict/batch` (CSV entrecomillado).
 - [ ] Confirmar qué otros nombres de restaurantes existen en el catálogo para las pruebas.
 - [x] Nombre del agente: **Analista de reputación**.
 - [x] `comun/` se copia del repo del curso, con atribución.
