@@ -22,6 +22,23 @@ pip install -r requirements.txt
 copy .env.example .env            # y pega tu llave en ANTHROPIC_API_KEY
 ```
 
+## Las tres aplicaciones (web)
+
+| App | Puerto | Cómo se levanta |
+|---|---|---|
+| API de sentimiento (primer parcial) | 8000 | En `sentimientoAnalisisv6`: `python -m uvicorn api.main:app` |
+| API del agente (este repo) | 8001 | Aquí: `python -m uvicorn api:app --port 8001` |
+| Frontend (proyecto base + pestaña «Agente») | 5173 | En `sentimientoAnalisisv6/frontend`: `npm install` y `npm run dev` |
+
+Abrir `http://localhost:5173` → pestaña **Agente**. El proxy de Vite manda `/agente` a :8001.
+La API del agente expone:
+
+- `POST /agente` (consulta → respuesta + detalle de la ejecución)
+- `GET /agente/ejecuciones` (registro)
+- `GET /agente/salud`
+
+El componente de la pestaña está copiado como referencia en [frontend/](frontend/).
+
 ## Uso por consola
 
 Con la API de sentimiento del primer parcial corriendo (`python -m uvicorn api.main:app` en ese
