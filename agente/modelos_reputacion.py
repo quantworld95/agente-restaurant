@@ -1,7 +1,7 @@
 """Esquemas Pydantic del Analista de reputación.
 
 Hay dos grupos:
-- Lo que **produce el LLM**: los argumentos de las 2 herramientas de la fase 1, lo que devuelve cada
+- Lo que **produce el LLM**: los argumentos de la herramienta de la fase 1, lo que devuelve cada
   extractor y el plan de acción. Pydantic valida esa salida antes de que el código la use.
 - Lo que **entra al agente** desde la web o la consola: mensaje, historial y `pendiente`.
 
@@ -28,18 +28,19 @@ Foco = Literal[
 Aspecto = Literal["comida", "atencion", "precio", "demora", "ambiente", "limpieza"]
 ASPECTOS: tuple[Aspecto, ...] = ("comida", "atencion", "precio", "demora", "ambiente", "limpieza")
 
-# Motivos que puede elegir el modelo en `responder_sin_analisis`
-MotivoModelo = Literal["saludo", "falta_restaurante", "fuera_de_alcance"]
+# Ruta que decide el modelo en la fase 1: pedir la herramienta o responder con texto
+Ruta = Literal["analizar_reputacion", "respuesta_directa"]
 
-# Todos los motivos de una respuesta sin análisis (los demás los pone el código)
+# Motivos que pone el CÓDIGO cuando no se entrega un informe (el modelo no elige motivos)
 Motivo = Literal[
-    "saludo", "falta_restaurante", "fuera_de_alcance",          # decide el modelo
-    "ambiguo", "no_encontrado", "error_servicio",               # decide el código (tras buscar)
-    "entrada_invalida", "sin_hallazgos",                         # decide el código (validación / compuerta)
+    "ambiguo", "no_encontrado", "error_servicio",   # al ejecutar la herramienta (buscar / clasificar)
+    "entrada_invalida",                             # validación, antes del modelo
+    "argumentos_invalidos",                         # el modelo pidió la herramienta mal
+    "sin_hallazgos",                                # la compuerta detuvo la cadena
 ]
 
 
-# ------------------------------------------------- fase 1: herramientas (LLM)
+# --------------------------------------------------- fase 1: herramienta (LLM)
 
 
 class ArgsAnalizar(BaseModel):
@@ -73,13 +74,6 @@ class ArgsAnalizar(BaseModel):
             if buscado not in {normalizar_nombre(n) for n in self.restaurantes}:
                 raise ValueError("restaurante_dueno no está entre los restaurantes")
         return self
-
-
-class ArgsResponder(BaseModel):
-    """Argumentos de `responder_sin_analisis`."""
-
-    motivo: MotivoModelo
-    mensaje: str = Field(min_length=1, max_length=600, description="Respuesta breve para el dueño.")
 
 
 # --------------------------------------------- fase 2: extractores y plan (LLM)

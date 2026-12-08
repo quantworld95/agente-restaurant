@@ -5,7 +5,6 @@ from pydantic import ValidationError
 
 from agente.modelos_reputacion import (
     ArgsAnalizar,
-    ArgsResponder,
     Consulta,
     ExtraccionAspecto,
     Pendiente,
@@ -49,22 +48,6 @@ def test_analizar_limpia_espacios_de_los_nombres():
 def test_analizar_rechaza_argumentos_invalidos(datos):
     with pytest.raises(ValidationError):
         ArgsAnalizar(**datos)
-
-
-# ------------------------------------------------------------ responder
-
-
-def test_responder_acepta_solo_motivos_del_modelo():
-    assert ArgsResponder(motivo="saludo", mensaje="Hola").motivo == "saludo"
-    # "ambiguo" o "error_servicio" los decide el código, no el modelo
-    for motivo in ("ambiguo", "error_servicio", "otro"):
-        with pytest.raises(ValidationError):
-            ArgsResponder(motivo=motivo, mensaje="x")
-
-
-def test_responder_exige_mensaje():
-    with pytest.raises(ValidationError):
-        ArgsResponder(motivo="saludo", mensaje="")
 
 
 # ------------------------------------------------------- extractor y plan
