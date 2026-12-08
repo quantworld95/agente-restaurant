@@ -1,0 +1,2666 @@
+diff --git a/frontend/package-lock.json b/frontend/package-lock.json
+index e16390a..ebbe2cb 100644
+--- a/frontend/package-lock.json
++++ b/frontend/package-lock.json
+@@ -10,7 +10,9 @@
+       "dependencies": {
+         "react": "^19.3.1",
+         "react-dom": "^19.3.1",
+-        "recharts": "^3.10.1"
++        "react-markdown": "^10.1.0",
++        "recharts": "^3.10.1",
++        "remark-gfm": "^4.0.1"
+       },
+       "devDependencies": {
+         "@types/react": "^19.3.0",
+@@ -716,12 +718,60 @@
+       "integrity": "sha512-Ps3T8E8dZDam6fUyNiMkekK3XUsaUEik+idO9/YjPtfj2qruF8tFBXS7XhtE4iIXBLxhmLjP3SXpLhVf21I9Lw==",
+       "license": "MIT"
+     },
++    "node_modules/@types/debug": {
++      "version": "4.1.13",
++      "resolved": "https://registry.npmjs.org/@types/debug/-/debug-4.1.13.tgz",
++      "integrity": "sha512-KSVgmQmzMwPlmtljOomayoR89W4FynCAi3E8PPs7vmDVPe84hT+vGPKkJfThkmXs0x0jAaa9U8uW8bbfyS2fWw==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/ms": "*"
++      }
++    },
++    "node_modules/@types/estree": {
++      "version": "1.0.11",
++      "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
++      "integrity": "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==",
++      "license": "MIT"
++    },
++    "node_modules/@types/estree-jsx": {
++      "version": "1.0.5",
++      "resolved": "https://registry.npmjs.org/@types/estree-jsx/-/estree-jsx-1.0.5.tgz",
++      "integrity": "sha512-52CcUVNFyfb1A2ALocQw/Dd1BQFNmSdkuC3BkZ6iqhdMfQz7JWOFRuJFloOzjk+6WijU56m9oKXFAXc7o3Towg==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/estree": "*"
++      }
++    },
++    "node_modules/@types/hast": {
++      "version": "3.0.5",
++      "resolved": "https://registry.npmjs.org/@types/hast/-/hast-3.0.5.tgz",
++      "integrity": "sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/unist": "*"
++      }
++    },
++    "node_modules/@types/mdast": {
++      "version": "4.0.4",
++      "resolved": "https://registry.npmjs.org/@types/mdast/-/mdast-4.0.4.tgz",
++      "integrity": "sha512-kGaNbPh1k7AFzgpud/gMdvIm5xuECykRR+JnWKQno9TAXVa6WIVCGTPvYGekIDL4uwCZQSYbUxNBSb1aUo79oA==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/unist": "*"
++      }
++    },
++    "node_modules/@types/ms": {
++      "version": "2.1.0",
++      "resolved": "https://registry.npmjs.org/@types/ms/-/ms-2.1.0.tgz",
++      "integrity": "sha512-GsCCIZDE/p3i96vtEqx+7dBUGXrc7zeSK3wwPHIaRThS+9OhWIXRqzs4d6k1SVU8g91DrNRWxWUGhp5KXQb2VA==",
++      "license": "MIT"
++    },
+     "node_modules/@types/react": {
+       "version": "19.3.0",
+       "resolved": "https://registry.npmjs.org/@types/react/-/react-19.3.0.tgz",
+       "integrity": "sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg==",
+-      "devOptional": true,
+       "license": "MIT",
++      "peer": true,
+       "dependencies": {
+         "csstype": "^3.2.2"
+       }
+@@ -736,12 +786,24 @@
+         "@types/react": "^19.3.0"
+       }
+     },
++    "node_modules/@types/unist": {
++      "version": "3.0.3",
++      "resolved": "https://registry.npmjs.org/@types/unist/-/unist-3.0.3.tgz",
++      "integrity": "sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==",
++      "license": "MIT"
++    },
+     "node_modules/@types/use-sync-external-store": {
+       "version": "0.0.6",
+       "resolved": "https://registry.npmjs.org/@types/use-sync-external-store/-/use-sync-external-store-0.0.6.tgz",
+       "integrity": "sha512-zFDAD+tlpf2r4asuHEj0XH6pY6i0g5NeAHPn+15wk3BV6JA69eERFXC1gyGThDkVa1zCyKr5jox1+2LbV/AMLg==",
+       "license": "MIT"
+     },
++    "node_modules/@ungap/structured-clone": {
++      "version": "1.4.0",
++      "resolved": "https://registry.npmjs.org/@ungap/structured-clone/-/structured-clone-1.4.0.tgz",
++      "integrity": "sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==",
++      "license": "ISC"
++    },
+     "node_modules/@vitejs/plugin-react": {
+       "version": "6.1.2",
+       "resolved": "https://registry.npmjs.org/@vitejs/plugin-react/-/plugin-react-6.1.2.tgz",
+@@ -772,6 +834,66 @@
+         }
+       }
+     },
++    "node_modules/bail": {
++      "version": "2.0.2",
++      "resolved": "https://registry.npmjs.org/bail/-/bail-2.0.2.tgz",
++      "integrity": "sha512-0xO6mYd7JB2YesxDKplafRpsiOzPt9V02ddPCLbY1xYGPOX24NTyN50qnUxgCPcSoYMhKpAuBTjQoRZCAkUDRw==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
++    "node_modules/ccount": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/ccount/-/ccount-2.0.1.tgz",
++      "integrity": "sha512-eyrF0jiFpY+3drT6383f1qhkbGsLSifNAjA61IUjZjmLCWjItY6LB9ft9YhoDgwfmclB2zhu51Lc7+95b8NRAg==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
++    "node_modules/character-entities": {
++      "version": "2.0.2",
++      "resolved": "https://registry.npmjs.org/character-entities/-/character-entities-2.0.2.tgz",
++      "integrity": "sha512-shx7oQ0Awen/BRIdkjkvz54PnEEI/EjwXDSIZp86/KKdbafHh1Df/RYGBhn4hbe2+uKC9FnT5UCEdyPz3ai9hQ==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
++    "node_modules/character-entities-html4": {
++      "version": "2.1.0",
++      "resolved": "https://registry.npmjs.org/character-entities-html4/-/character-entities-html4-2.1.0.tgz",
++      "integrity": "sha512-1v7fgQRj6hnSwFpq1Eu0ynr/CDEw0rXo2B61qXrLNdHZmPKgb7fqS1a2JwF0rISo9q77jDI8VMEHoApn8qDoZA==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
++    "node_modules/character-entities-legacy": {
++      "version": "3.0.0",
++      "resolved": "https://registry.npmjs.org/character-entities-legacy/-/character-entities-legacy-3.0.0.tgz",
++      "integrity": "sha512-RpPp0asT/6ufRm//AJVwpViZbGM/MkjQFxJccQRHmISF/22NBtsHqAWmL+/pmkPWoIUJdWyeVleTl1wydHATVQ==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
++    "node_modules/character-reference-invalid": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/character-reference-invalid/-/character-reference-invalid-2.0.1.tgz",
++      "integrity": "sha512-iBZ4F4wRbyORVsu0jPV7gXkOsGYjGHPmAyv+HiHG8gi5PtC9KI2j1+v8/tlibRvjoWX027ypmG/n0HtO5t7unw==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
+     "node_modules/clsx": {
+       "version": "2.1.1",
+       "resolved": "https://registry.npmjs.org/clsx/-/clsx-2.1.1.tgz",
+@@ -781,11 +903,20 @@
+         "node": ">=6"
+       }
+     },
++    "node_modules/comma-separated-tokens": {
++      "version": "2.0.3",
++      "resolved": "https://registry.npmjs.org/comma-separated-tokens/-/comma-separated-tokens-2.0.3.tgz",
++      "integrity": "sha512-Fu4hJdvzeylCfQPp9SGWidpzrMs7tTrlu6Vb8XGaRGck8QSNZJJp538Wrb60Lax4fPwR64ViY468OIUTbRlGZg==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
+     "node_modules/csstype": {
+       "version": "3.2.3",
+       "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz",
+       "integrity": "sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==",
+-      "devOptional": true,
+       "license": "MIT"
+     },
+     "node_modules/d3-array": {
+@@ -909,12 +1040,51 @@
+         "node": ">=12"
+       }
+     },
++    "node_modules/debug": {
++      "version": "4.4.3",
++      "resolved": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
++      "integrity": "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==",
++      "license": "MIT",
++      "dependencies": {
++        "ms": "^2.1.3"
++      },
++      "engines": {
++        "node": ">=6.0"
++      },
++      "peerDependenciesMeta": {
++        "supports-color": {
++          "optional": true
++        }
++      }
++    },
+     "node_modules/decimal.js-light": {
+       "version": "2.5.1",
+       "resolved": "https://registry.npmjs.org/decimal.js-light/-/decimal.js-light-2.5.1.tgz",
+       "integrity": "sha512-qIMFpTMZmny+MMIitAB6D7iVPEorVw6YQRWkvarTkT4tBeSLLiHzcwj6q0MmYSFCiVpiqPJTJEYIrpcPzVEIvg==",
+       "license": "MIT"
+     },
++    "node_modules/decode-named-character-reference": {
++      "version": "1.3.0",
++      "resolved": "https://registry.npmjs.org/decode-named-character-reference/-/decode-named-character-reference-1.3.0.tgz",
++      "integrity": "sha512-GtpQYB283KrPp6nRw50q3U9/VfOutZOe103qlN7BPP6Ad27xYnOIWv4lPzo8HCAL+mMZofJ9KEy30fq6MfaK6Q==",
++      "license": "MIT",
++      "dependencies": {
++        "character-entities": "^2.0.0"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
++    "node_modules/dequal": {
++      "version": "2.0.3",
++      "resolved": "https://registry.npmjs.org/dequal/-/dequal-2.0.3.tgz",
++      "integrity": "sha512-0je+qPKHEMohvfRTCEo3CrPG6cAzAYgmzKyxRiYSSDkS6eGJdyVJm7WaYA5ECaAD9wLB2T4EEeymA5aFVcYXCA==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=6"
++      }
++    },
+     "node_modules/detect-libc": {
+       "version": "2.1.2",
+       "resolved": "https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz",
+@@ -925,6 +1095,19 @@
+         "node": ">=8"
+       }
+     },
++    "node_modules/devlop": {
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/devlop/-/devlop-1.1.0.tgz",
++      "integrity": "sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA==",
++      "license": "MIT",
++      "dependencies": {
++        "dequal": "^2.0.0"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
+     "node_modules/es-toolkit": {
+       "version": "1.53.1",
+       "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.53.1.tgz",
+@@ -937,12 +1120,40 @@
+         "tests/browser-compat"
+       ]
+     },
++    "node_modules/escape-string-regexp": {
++      "version": "5.0.0",
++      "resolved": "https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-5.0.0.tgz",
++      "integrity": "sha512-/veY75JbMK4j1yjvuUxuVsiS/hr/4iHs9FTT6cgTexxdE0Ly/glccBAkloH/DofkjRbZU3bnoj38mOmhkZ0lHw==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=12"
++      },
++      "funding": {
++        "url": "https://github.com/sponsors/sindresorhus"
++      }
++    },
++    "node_modules/estree-util-is-identifier-name": {
++      "version": "3.0.0",
++      "resolved": "https://registry.npmjs.org/estree-util-is-identifier-name/-/estree-util-is-identifier-name-3.0.0.tgz",
++      "integrity": "sha512-hFtqIDZTIUZ9BXLb8y4pYGyk6+wekIivNVTcmvk8NoOh+VeRn5y6cEHzbURrWbfp1fIqdVipilzj+lfaadNZmg==",
++      "license": "MIT",
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
+     "node_modules/eventemitter3": {
+       "version": "5.0.4",
+       "resolved": "https://registry.npmjs.org/eventemitter3/-/eventemitter3-5.0.4.tgz",
+       "integrity": "sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw==",
+       "license": "MIT"
+     },
++    "node_modules/extend": {
++      "version": "3.0.2",
++      "resolved": "https://registry.npmjs.org/extend/-/extend-3.0.2.tgz",
++      "integrity": "sha512-fjquC59cD7CyW6urNXK0FBufkZcoiGG80wTuPujX590cB5Ttln20E2UB4S/WARVqhXffZl2LNgS+gQdPIIim/g==",
++      "license": "MIT"
++    },
+     "node_modules/fdir": {
+       "version": "6.5.0",
+       "resolved": "https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz",
+@@ -976,6 +1187,56 @@
+         "node": "^8.16.0 || ^10.6.0 || >=11.0.0"
+       }
+     },
++    "node_modules/hast-util-to-jsx-runtime": {
++      "version": "2.3.7",
++      "resolved": "https://registry.npmjs.org/hast-util-to-jsx-runtime/-/hast-util-to-jsx-runtime-2.3.7.tgz",
++      "integrity": "sha512-F7DNV2NMcTxA4GqPVHnXzX+mpoPHAIY9rJAVH3CZ1FdBZOcBUEjUuvMkMpHVs/sicEtznh9tMGj5WUR9S4E2rg==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/estree": "^1.0.0",
++        "@types/hast": "^3.0.0",
++        "@types/unist": "^3.0.0",
++        "comma-separated-tokens": "^2.0.0",
++        "devlop": "^1.0.0",
++        "estree-util-is-identifier-name": "^3.0.0",
++        "hast-util-whitespace": "^3.0.0",
++        "mdast-util-mdx-expression": "^2.0.0",
++        "mdast-util-mdx-jsx": "^3.0.0",
++        "mdast-util-mdxjs-esm": "^2.0.0",
++        "property-information": "^7.0.0",
++        "space-separated-tokens": "^2.0.0",
++        "style-to-object": "^2.0.0",
++        "unist-util-position": "^5.0.0",
++        "vfile-message": "^4.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/hast-util-whitespace": {
++      "version": "3.0.0",
++      "resolved": "https://registry.npmjs.org/hast-util-whitespace/-/hast-util-whitespace-3.0.0.tgz",
++      "integrity": "sha512-88JUN06ipLwsnv+dVn+OIYOvAuvBMy/Qoi6O7mQHxdPXpjy+Cd6xRkWwux7DKO+4sYILtLBRIKgsdpS2gQc7qw==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/hast": "^3.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/html-url-attributes": {
++      "version": "3.0.1",
++      "resolved": "https://registry.npmjs.org/html-url-attributes/-/html-url-attributes-3.0.1.tgz",
++      "integrity": "sha512-ol6UPyBWqsrO6EJySPz2O7ZSr856WDrEzM5zMqp+FJJLGMW35cLYmmZnl0vztAZxRUoNZJFTCohfjuIJ8I4QBQ==",
++      "license": "MIT",
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
+     "node_modules/immer": {
+       "version": "11.2.9",
+       "resolved": "https://registry.npmjs.org/immer/-/immer-11.2.9.tgz",
+@@ -986,6 +1247,12 @@
+         "url": "https://opencollective.com/immer"
+       }
+     },
++    "node_modules/inline-style-parser": {
++      "version": "0.2.9",
++      "resolved": "https://registry.npmjs.org/inline-style-parser/-/inline-style-parser-0.2.9.tgz",
++      "integrity": "sha512-IttN8BqKLxzUrnTqHI+/hwAJQItBAUjdoHERCDv+oOuX48VP6bzW8+QjOXSfoevzq3YrYAwX1uLHp8TqO9yIeg==",
++      "license": "MIT"
++    },
+     "node_modules/internmap": {
+       "version": "2.0.3",
+       "resolved": "https://registry.npmjs.org/internmap/-/internmap-2.0.3.tgz",
+@@ -995,6 +1262,62 @@
+         "node": ">=12"
+       }
+     },
++    "node_modules/is-alphabetical": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/is-alphabetical/-/is-alphabetical-2.0.1.tgz",
++      "integrity": "sha512-FWyyY60MeTNyeSRpkM2Iry0G9hpr7/9kD40mD/cGQEuilcZYS4okz8SN2Q6rLCJ8gbCt6fN+rC+6tMGS99LaxQ==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
++    "node_modules/is-alphanumerical": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/is-alphanumerical/-/is-alphanumerical-2.0.1.tgz",
++      "integrity": "sha512-hmbYhX/9MUMF5uh7tOXyK/n0ZvWpad5caBA17GsC6vyuCqaWliRG5K1qS9inmUhEMaOBIW7/whAnSwveW/LtZw==",
++      "license": "MIT",
++      "dependencies": {
++        "is-alphabetical": "^2.0.0",
++        "is-decimal": "^2.0.0"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
++    "node_modules/is-decimal": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/is-decimal/-/is-decimal-2.0.1.tgz",
++      "integrity": "sha512-AAB9hiomQs5DXWcRB1rqsxGUstbRroFOPPVAomNk/3XHR5JyEZChOyTWe2oayKnsSsr/kcGqF+z6yuH6HHpN0A==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
++    "node_modules/is-hexadecimal": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/is-hexadecimal/-/is-hexadecimal-2.0.1.tgz",
++      "integrity": "sha512-DgZQp241c8oO6cA1SbTEWiXeoxV42vlcJxgH+B3hi1AiqqKruZR3ZGF8In3fj4+/y/7rHvlOZLZtgJ/4ttYGZg==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
++    "node_modules/is-plain-obj": {
++      "version": "4.1.0",
++      "resolved": "https://registry.npmjs.org/is-plain-obj/-/is-plain-obj-4.1.0.tgz",
++      "integrity": "sha512-+Pgi+vMuUNkJyExiMBt5IlFoMyKnr5zhJ4Uspz58WOhBF5QoIZkFyNHIbBAtHwzVAgk5RtndVNsDRN61/mmDqg==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=12"
++      },
++      "funding": {
++        "url": "https://github.com/sponsors/sindresorhus"
++      }
++    },
+     "node_modules/lightningcss": {
+       "version": "1.33.0",
+       "resolved": "https://registry.npmjs.org/lightningcss/-/lightningcss-1.33.0.tgz",
+@@ -1256,128 +1579,1049 @@
+         "url": "https://opencollective.com/parcel"
+       }
+     },
+-    "node_modules/nanoid": {
+-      "version": "3.3.20",
+-      "resolved": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz",
+-      "integrity": "sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==",
+-      "dev": true,
+-      "funding": [
+-        {
+-          "type": "github",
+-          "url": "https://github.com/sponsors/ai"
+-        }
+-      ],
++    "node_modules/longest-streak": {
++      "version": "3.1.0",
++      "resolved": "https://registry.npmjs.org/longest-streak/-/longest-streak-3.1.0.tgz",
++      "integrity": "sha512-9Ri+o0JYgehTaVBBDoMqIl8GXtbWg711O3srftcHhZ0dqnETqLaoIK0x17fUw9rFSlK/0NlsKe0Ahhyl5pXE2g==",
+       "license": "MIT",
+-      "bin": {
+-        "nanoid": "bin/nanoid.cjs"
+-      },
+-      "engines": {
+-        "node": "^10 || ^12 || ^13.7 || ^14 || >=15.0.1"
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
+       }
+     },
+-    "node_modules/oxlint": {
+-      "version": "1.90.0",
+-      "resolved": "https://registry.npmjs.org/oxlint/-/oxlint-1.90.0.tgz",
+-      "integrity": "sha512-RkTN9EmgIUpLuhNoLhO3OliMGJlvb3Dk7XVjBZnfoMCHrVpuz5ESd97klfiyYeV7XfA2lNLnDCPMkUI+Qw5How==",
+-      "dev": true,
++    "node_modules/markdown-table": {
++      "version": "3.1.0",
++      "resolved": "https://registry.npmjs.org/markdown-table/-/markdown-table-3.1.0.tgz",
++      "integrity": "sha512-xpeSCdM+B+6P3ncfgaB7FoDbtJ30xAe6Z18TGT7AgXJsHqCElCICZovQqdRMm7kHgpTyYv36EupqewoFFSB8vw==",
+       "license": "MIT",
+-      "bin": {
+-        "oxlint": "bin/oxlint"
+-      },
+-      "engines": {
+-        "node": "^20.19.0 || >=22.12.0"
+-      },
+       "funding": {
+-        "url": "https://github.com/sponsors/oxc-project"
+-      },
+-      "optionalDependencies": {
+-        "@oxlint/binding-android-arm-eabi": "1.90.0",
+-        "@oxlint/binding-android-arm64": "1.90.0",
+-        "@oxlint/binding-darwin-arm64": "1.90.0",
+-        "@oxlint/binding-darwin-x64": "1.90.0",
+-        "@oxlint/binding-freebsd-x64": "1.90.0",
+-        "@oxlint/binding-linux-arm-gnueabihf": "1.90.0",
+-        "@oxlint/binding-linux-arm-musleabihf": "1.90.0",
+-        "@oxlint/binding-linux-arm64-gnu": "1.90.0",
+-        "@oxlint/binding-linux-arm64-musl": "1.90.0",
+-        "@oxlint/binding-linux-ppc64-gnu": "1.90.0",
+-        "@oxlint/binding-linux-riscv64-gnu": "1.90.0",
+-        "@oxlint/binding-linux-riscv64-musl": "1.90.0",
+-        "@oxlint/binding-linux-s390x-gnu": "1.90.0",
+-        "@oxlint/binding-linux-x64-gnu": "1.90.0",
+-        "@oxlint/binding-linux-x64-musl": "1.90.0",
+-        "@oxlint/binding-openharmony-arm64": "1.90.0",
+-        "@oxlint/binding-win32-arm64-msvc": "1.90.0",
+-        "@oxlint/binding-win32-ia32-msvc": "1.90.0",
+-        "@oxlint/binding-win32-x64-msvc": "1.90.0"
+-      },
+-      "peerDependencies": {
+-        "oxlint-tsgolint": ">=7.0.2005",
+-        "vite-plus": "*"
+-      },
+-      "peerDependenciesMeta": {
+-        "oxlint-tsgolint": {
+-          "optional": true
+-        },
+-        "vite-plus": {
+-          "optional": true
+-        }
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
+       }
+     },
+-    "node_modules/picocolors": {
+-      "version": "1.1.1",
+-      "resolved": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
+-      "integrity": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==",
+-      "dev": true,
+-      "license": "ISC"
+-    },
+-    "node_modules/picomatch": {
+-      "version": "4.0.7",
+-      "resolved": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz",
+-      "integrity": "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==",
+-      "dev": true,
++    "node_modules/mdast-util-find-and-replace": {
++      "version": "3.0.5",
++      "resolved": "https://registry.npmjs.org/mdast-util-find-and-replace/-/mdast-util-find-and-replace-3.0.5.tgz",
++      "integrity": "sha512-of3wZLEBWpK8mSYy8wmKnwyxfUKjhCkXxGLz45DVBqfcahTP37LscCK+0oAZh+ReZ5OunPDkB2zdGMIxrojLhw==",
+       "license": "MIT",
+-      "engines": {
+-        "node": ">=12"
++      "dependencies": {
++        "@types/mdast": "^4.0.0",
++        "escape-string-regexp": "^5.0.0",
++        "unist-util-is": "^6.0.0",
++        "unist-util-visit-parents": "^6.1.0"
+       },
+       "funding": {
+-        "url": "https://github.com/sponsors/jonschlinkert"
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
+       }
+     },
+-    "node_modules/postcss": {
+-      "version": "8.5.32",
+-      "resolved": "https://registry.npmjs.org/postcss/-/postcss-8.5.32.tgz",
+-      "integrity": "sha512-LJlKCCAUFKOuZxipUdYw1NzIITEsPcgyOG9LkvRJvuKj/bRzbuRY0ARXvL0pWGpsZvn8jku+LMep2eU0seHp8g==",
+-      "dev": true,
+-      "funding": [
+-        {
+-          "type": "opencollective",
+-          "url": "https://opencollective.com/postcss/"
+-        },
+-        {
+-          "type": "tidelift",
+-          "url": "https://tidelift.com/funding/github/npm/postcss"
+-        },
+-        {
+-          "type": "github",
+-          "url": "https://github.com/sponsors/ai"
+-        }
+-      ],
++    "node_modules/mdast-util-from-markdown": {
++      "version": "2.1.0",
++      "resolved": "https://registry.npmjs.org/mdast-util-from-markdown/-/mdast-util-from-markdown-2.1.0.tgz",
++      "integrity": "sha512-KRLgmPaP2H1ul2bpoJkOS+9pAcDAAj9Nu1mqLnh8NLeJG5tlvj42TH80PIGBpROWlRXLk0lDrWNuZCFy/tsB4A==",
+       "license": "MIT",
+       "dependencies": {
+-        "nanoid": "^3.3.20",
+-        "picocolors": "^1.1.1",
+-        "source-map-js": "^1.2.2"
++        "@types/mdast": "^4.0.0",
++        "@types/unist": "^3.0.0",
++        "decode-named-character-reference": "^1.0.0",
++        "devlop": "^1.0.0",
++        "mdast-util-to-string": "^4.0.0",
++        "micromark": "^4.0.0",
++        "micromark-util-decode-numeric-character-reference": "^2.0.0",
++        "micromark-util-decode-string": "^2.0.0",
++        "micromark-util-normalize-identifier": "^2.0.0",
++        "micromark-util-symbol": "^2.0.0",
++        "micromark-util-types": "^2.0.0",
++        "unist-util-stringify-position": "^4.0.0"
+       },
+-      "engines": {
+-        "node": "^10 || ^12 || >=14"
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
+       }
+     },
+-    "node_modules/react": {
+-      "version": "19.3.1",
+-      "resolved": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
+-      "integrity": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==",
++    "node_modules/mdast-util-gfm": {
++      "version": "3.1.0",
++      "resolved": "https://registry.npmjs.org/mdast-util-gfm/-/mdast-util-gfm-3.1.0.tgz",
++      "integrity": "sha512-0ulfdQOM3ysHhCJ1p06l0b0VKlhU0wuQs3thxZQagjcjPrlFRqY215uZGHHJan9GEAXd9MbfPjFJz+qMkVR6zQ==",
++      "license": "MIT",
++      "dependencies": {
++        "mdast-util-from-markdown": "^2.0.0",
++        "mdast-util-gfm-autolink-literal": "^2.0.0",
++        "mdast-util-gfm-footnote": "^2.0.0",
++        "mdast-util-gfm-strikethrough": "^2.0.0",
++        "mdast-util-gfm-table": "^2.0.0",
++        "mdast-util-gfm-task-list-item": "^2.0.0",
++        "mdast-util-to-markdown": "^2.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/mdast-util-gfm-autolink-literal": {
++      "version": "2.1.2",
++      "resolved": "https://registry.npmjs.org/mdast-util-gfm-autolink-literal/-/mdast-util-gfm-autolink-literal-2.1.2.tgz",
++      "integrity": "sha512-rAlbZBGZfv2YRr6lSFGHTN305KkNawOYRRlbldFyPHnTlHJZwlGdzVwyIDvr3fxbhRbmJOSZc06c8H5Fgfu8Ng==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/mdast": "^4.0.0",
++        "ccount": "^2.0.0",
++        "devlop": "^1.0.0",
++        "mdast-util-find-and-replace": "^3.0.0",
++        "micromark-util-character": "^2.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/mdast-util-gfm-footnote": {
++      "version": "2.1.0",
++      "resolved": "https://registry.npmjs.org/mdast-util-gfm-footnote/-/mdast-util-gfm-footnote-2.1.0.tgz",
++      "integrity": "sha512-sqpDWlsHn7Ac9GNZQMeUzPQSMzR6Wv0WKRNvQRg0KqHh02fpTz69Qc1QSseNX29bhz1ROIyNyxExfawVKTm1GQ==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/mdast": "^4.0.0",
++        "devlop": "^1.1.0",
++        "mdast-util-from-markdown": "^2.0.0",
++        "mdast-util-to-markdown": "^2.0.0",
++        "micromark-util-normalize-identifier": "^2.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/mdast-util-gfm-strikethrough": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/mdast-util-gfm-strikethrough/-/mdast-util-gfm-strikethrough-2.0.1.tgz",
++      "integrity": "sha512-OuJHqvr455pwu2OaOrir7dbzqs4jlWKOtlu9L6GjcIjjQwNyw02VntQsr/Ek6/A13vgnXfUhBekWRUP1OkNivw==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/mdast": "^4.0.0",
++        "mdast-util-from-markdown": "^2.0.0",
++        "mdast-util-to-markdown": "^2.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/mdast-util-gfm-table": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/mdast-util-gfm-table/-/mdast-util-gfm-table-2.0.1.tgz",
++      "integrity": "sha512-fiIjPrAy4kz68/eFbPHhsiWDGHhqUSVoU1XsfLM5DsEPXw7MxgiVVyulUggFRckVWeT1KXQXkg5vm3kv4oMSOA==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/mdast": "^4.0.0",
++        "devlop": "^1.0.0",
++        "markdown-table": "^3.0.0",
++        "mdast-util-from-markdown": "^2.0.0",
++        "mdast-util-to-markdown": "^2.0.0",
++        "mdast-util-to-string": "^4.0.0",
++        "unist-util-visit": "^5.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/mdast-util-gfm-task-list-item": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/mdast-util-gfm-task-list-item/-/mdast-util-gfm-task-list-item-2.0.1.tgz",
++      "integrity": "sha512-jXVO1hvB2hs82g1esi7I9nIJDqiijbQLIyH2jDUb5s7jIAZMr/79h0VHSq7XHKTqpLARRm+DDNjduB7S9+6XZA==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/mdast": "^4.0.0",
++        "devlop": "^1.0.0",
++        "mdast-util-from-markdown": "^2.0.0",
++        "mdast-util-to-markdown": "^2.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/mdast-util-mdx-expression": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/mdast-util-mdx-expression/-/mdast-util-mdx-expression-2.0.1.tgz",
++      "integrity": "sha512-J6f+9hUp+ldTZqKRSg7Vw5V6MqjATc+3E4gf3CFNcuZNWD8XdyI6zQ8GqH7f8169MM6P7hMBRDVGnn7oHB9kXQ==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/estree-jsx": "^1.0.0",
++        "@types/hast": "^3.0.0",
++        "@types/mdast": "^4.0.0",
++        "devlop": "^1.0.0",
++        "mdast-util-from-markdown": "^2.0.0",
++        "mdast-util-to-markdown": "^2.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/mdast-util-mdx-jsx": {
++      "version": "3.2.2",
++      "resolved": "https://registry.npmjs.org/mdast-util-mdx-jsx/-/mdast-util-mdx-jsx-3.2.2.tgz",
++      "integrity": "sha512-/0FHaZMv2fSjIL3z/NYmXnQTSdzYyamPpI1BXpSCngTUqpSvMNIlERa26ABz+Z6UFQbrh3I5Yhzp448WZsPfMA==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/estree-jsx": "^1.0.0",
++        "@types/hast": "^3.0.0",
++        "@types/mdast": "^4.0.0",
++        "@types/unist": "^3.0.0",
++        "ccount": "^2.0.0",
++        "devlop": "^1.1.0",
++        "mdast-util-from-markdown": "^2.0.0",
++        "mdast-util-to-markdown": "^2.0.0",
++        "parse-entities": "^4.0.0",
++        "stringify-entities": "^4.0.0",
++        "unist-util-stringify-position": "^4.0.0",
++        "vfile-message": "^4.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/mdast-util-mdxjs-esm": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/mdast-util-mdxjs-esm/-/mdast-util-mdxjs-esm-2.0.1.tgz",
++      "integrity": "sha512-EcmOpxsZ96CvlP03NghtH1EsLtr0n9Tm4lPUJUBccV9RwUOneqSycg19n5HGzCf+10LozMRSObtVr3ee1WoHtg==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/estree-jsx": "^1.0.0",
++        "@types/hast": "^3.0.0",
++        "@types/mdast": "^4.0.0",
++        "devlop": "^1.0.0",
++        "mdast-util-from-markdown": "^2.0.0",
++        "mdast-util-to-markdown": "^2.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/mdast-util-phrasing": {
++      "version": "4.1.0",
++      "resolved": "https://registry.npmjs.org/mdast-util-phrasing/-/mdast-util-phrasing-4.1.0.tgz",
++      "integrity": "sha512-TqICwyvJJpBwvGAMZjj4J2n0X8QWp21b9l0o7eXyVJ25YNWYbJDVIyD1bZXE6WtV6RmKJVYmQAKWa0zWOABz2w==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/mdast": "^4.0.0",
++        "unist-util-is": "^6.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/mdast-util-to-hast": {
++      "version": "13.2.2",
++      "resolved": "https://registry.npmjs.org/mdast-util-to-hast/-/mdast-util-to-hast-13.2.2.tgz",
++      "integrity": "sha512-l2pnmOuqs+SGLVpTVXnRLQu5v1AzvDe181404fbXzzqObVxrAnnVxapAP27pUwzLBL/ABIkgUhGlPVU7QSvIFg==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/hast": "^3.0.0",
++        "@types/mdast": "^4.0.0",
++        "@ungap/structured-clone": "^1.0.0",
++        "devlop": "^1.0.0",
++        "micromark-util-sanitize-uri": "^2.0.0",
++        "trim-lines": "^3.0.0",
++        "unist-util-position": "^5.0.0",
++        "unist-util-visit": "^5.0.0",
++        "vfile": "^6.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/mdast-util-to-markdown": {
++      "version": "2.2.6",
++      "resolved": "https://registry.npmjs.org/mdast-util-to-markdown/-/mdast-util-to-markdown-2.2.6.tgz",
++      "integrity": "sha512-GDbyC4afP2aT/HEji0xCZw2EC3rx38tYMXPPM9nMPEVd9VF1876GjqxxIgne6IwrmywDRbMv4p1+uBNrmmAROA==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/mdast": "^4.0.0",
++        "@types/unist": "^3.0.0",
++        "longest-streak": "^3.0.0",
++        "mdast-util-phrasing": "^4.0.0",
++        "mdast-util-to-string": "^4.0.0",
++        "micromark-util-character": "^2.0.0",
++        "micromark-util-classify-character": "^2.0.0",
++        "micromark-util-decode-string": "^2.0.0",
++        "micromark-util-html-tag-name": "^2.0.0",
++        "unist-util-visit": "^5.0.0",
++        "zwitch": "^2.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/mdast-util-to-string": {
++      "version": "4.0.0",
++      "resolved": "https://registry.npmjs.org/mdast-util-to-string/-/mdast-util-to-string-4.0.0.tgz",
++      "integrity": "sha512-0H44vDimn51F0YwvxSJSm0eCDOJTRlmN0R1yBh4HLj9wiV1Dn0QoXGbvFAWj2hSItVTlCmBF1hqKlIyUBVFLPg==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/mdast": "^4.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/micromark": {
++      "version": "4.0.3",
++      "resolved": "https://registry.npmjs.org/micromark/-/micromark-4.0.3.tgz",
++      "integrity": "sha512-oGYfQzHSG5dOMovQcJ3fyTmZlWAWpi0XA0sJwJs+i6OT88o1+Jtw/8z0CmdowSLxGhhFK89rQ/oXph/wN02PNw==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT",
++      "dependencies": {
++        "@types/debug": "^4.0.0",
++        "debug": "^4.0.0",
++        "decode-named-character-reference": "^1.0.0",
++        "devlop": "^1.0.0",
++        "micromark-core-commonmark": "^2.0.0",
++        "micromark-factory-space": "^2.0.0",
++        "micromark-util-character": "^2.0.0",
++        "micromark-util-chunked": "^2.0.0",
++        "micromark-util-combine-extensions": "^2.0.0",
++        "micromark-util-decode-numeric-character-reference": "^2.0.0",
++        "micromark-util-edit-map": "^1.0.0",
++        "micromark-util-encode": "^2.0.0",
++        "micromark-util-normalize-identifier": "^2.0.0",
++        "micromark-util-resolve-all": "^2.0.0",
++        "micromark-util-sanitize-uri": "^2.0.0",
++        "micromark-util-subtokenize": "^2.0.0",
++        "micromark-util-symbol": "^2.0.0",
++        "micromark-util-types": "^2.0.0"
++      }
++    },
++    "node_modules/micromark-core-commonmark": {
++      "version": "2.0.4",
++      "resolved": "https://registry.npmjs.org/micromark-core-commonmark/-/micromark-core-commonmark-2.0.4.tgz",
++      "integrity": "sha512-wxEeE8v8XVvOrxn1TZj74qYhAtTQsSqufHVS3uNVyT1MupXxhyaHk8/9xDNPh9BmL77QNDgWTkZ3RsYHB2ry7w==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT",
++      "dependencies": {
++        "decode-named-character-reference": "^1.0.0",
++        "devlop": "^1.0.0",
++        "micromark-factory-destination": "^2.0.0",
++        "micromark-factory-label": "^2.0.0",
++        "micromark-factory-space": "^2.1.0",
++        "micromark-factory-title": "^2.0.0",
++        "micromark-factory-whitespace": "^2.0.0",
++        "micromark-util-character": "^2.0.0",
++        "micromark-util-chunked": "^2.0.0",
++        "micromark-util-classify-character": "^2.0.0",
++        "micromark-util-edit-map": "^1.0.0",
++        "micromark-util-html-tag-name": "^2.0.0",
++        "micromark-util-normalize-identifier": "^2.0.0",
++        "micromark-util-resolve-all": "^2.0.0",
++        "micromark-util-subtokenize": "^2.0.0",
++        "micromark-util-symbol": "^2.0.0",
++        "micromark-util-types": "^2.0.3"
++      }
++    },
++    "node_modules/micromark-extension-gfm": {
++      "version": "3.0.0",
++      "resolved": "https://registry.npmjs.org/micromark-extension-gfm/-/micromark-extension-gfm-3.0.0.tgz",
++      "integrity": "sha512-vsKArQsicm7t0z2GugkCKtZehqUm31oeGBV/KVSorWSy8ZlNAv7ytjFhvaryUiCUJYqs+NoE6AFhpQvBTM6Q4w==",
++      "license": "MIT",
++      "dependencies": {
++        "micromark-extension-gfm-autolink-literal": "^2.0.0",
++        "micromark-extension-gfm-footnote": "^2.0.0",
++        "micromark-extension-gfm-strikethrough": "^2.0.0",
++        "micromark-extension-gfm-table": "^2.0.0",
++        "micromark-extension-gfm-tagfilter": "^2.0.0",
++        "micromark-extension-gfm-task-list-item": "^2.0.0",
++        "micromark-util-combine-extensions": "^2.0.0",
++        "micromark-util-types": "^2.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/micromark-extension-gfm-autolink-literal": {
++      "version": "2.1.0",
++      "resolved": "https://registry.npmjs.org/micromark-extension-gfm-autolink-literal/-/micromark-extension-gfm-autolink-literal-2.1.0.tgz",
++      "integrity": "sha512-oOg7knzhicgQ3t4QCjCWgTmfNhvQbDDnJeVu9v81r7NltNCVmhPy1fJRX27pISafdjL+SVc4d3l48Gb6pbRypw==",
++      "license": "MIT",
++      "dependencies": {
++        "micromark-util-character": "^2.0.0",
++        "micromark-util-sanitize-uri": "^2.0.0",
++        "micromark-util-symbol": "^2.0.0",
++        "micromark-util-types": "^2.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/micromark-extension-gfm-footnote": {
++      "version": "2.1.0",
++      "resolved": "https://registry.npmjs.org/micromark-extension-gfm-footnote/-/micromark-extension-gfm-footnote-2.1.0.tgz",
++      "integrity": "sha512-/yPhxI1ntnDNsiHtzLKYnE3vf9JZ6cAisqVDauhp4CEHxlb4uoOTxOCJ+9s51bIB8U1N1FJ1RXOKTIlD5B/gqw==",
++      "license": "MIT",
++      "dependencies": {
++        "devlop": "^1.0.0",
++        "micromark-core-commonmark": "^2.0.0",
++        "micromark-factory-space": "^2.0.0",
++        "micromark-util-character": "^2.0.0",
++        "micromark-util-normalize-identifier": "^2.0.0",
++        "micromark-util-sanitize-uri": "^2.0.0",
++        "micromark-util-symbol": "^2.0.0",
++        "micromark-util-types": "^2.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/micromark-extension-gfm-strikethrough": {
++      "version": "2.1.0",
++      "resolved": "https://registry.npmjs.org/micromark-extension-gfm-strikethrough/-/micromark-extension-gfm-strikethrough-2.1.0.tgz",
++      "integrity": "sha512-ADVjpOOkjz1hhkZLlBiYA9cR2Anf8F4HqZUO6e5eDcPQd0Txw5fxLzzxnEkSkfnD0wziSGiv7sYhk/ktvbf1uw==",
++      "license": "MIT",
++      "dependencies": {
++        "devlop": "^1.0.0",
++        "micromark-util-chunked": "^2.0.0",
++        "micromark-util-classify-character": "^2.0.0",
++        "micromark-util-resolve-all": "^2.0.0",
++        "micromark-util-symbol": "^2.0.0",
++        "micromark-util-types": "^2.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/micromark-extension-gfm-table": {
++      "version": "2.1.2",
++      "resolved": "https://registry.npmjs.org/micromark-extension-gfm-table/-/micromark-extension-gfm-table-2.1.2.tgz",
++      "integrity": "sha512-pRzm4kDTu0MjlmBkxmS9yYhw60nncfcEwu9NNdPFSQEFXS95ZKyIIyTSHu/o3ReBUrLKYEq+7YaXCRn/bPB4MA==",
++      "license": "MIT",
++      "dependencies": {
++        "devlop": "^1.0.0",
++        "micromark-factory-space": "^2.0.0",
++        "micromark-util-character": "^2.0.0",
++        "micromark-util-symbol": "^2.0.0",
++        "micromark-util-types": "^2.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/micromark-extension-gfm-tagfilter": {
++      "version": "2.0.0",
++      "resolved": "https://registry.npmjs.org/micromark-extension-gfm-tagfilter/-/micromark-extension-gfm-tagfilter-2.0.0.tgz",
++      "integrity": "sha512-xHlTOmuCSotIA8TW1mDIM6X2O1SiX5P9IuDtqGonFhEK0qgRI4yeC6vMxEV2dgyr2TiD+2PQ10o+cOhdVAcwfg==",
++      "license": "MIT",
++      "dependencies": {
++        "micromark-util-types": "^2.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/micromark-extension-gfm-task-list-item": {
++      "version": "2.1.0",
++      "resolved": "https://registry.npmjs.org/micromark-extension-gfm-task-list-item/-/micromark-extension-gfm-task-list-item-2.1.0.tgz",
++      "integrity": "sha512-qIBZhqxqI6fjLDYFTBIa4eivDMnP+OZqsNwmQ3xNLE4Cxwc+zfQEfbs6tzAo2Hjq+bh6q5F+Z8/cksrLFYWQQw==",
++      "license": "MIT",
++      "dependencies": {
++        "devlop": "^1.0.0",
++        "micromark-factory-space": "^2.0.0",
++        "micromark-util-character": "^2.0.0",
++        "micromark-util-symbol": "^2.0.0",
++        "micromark-util-types": "^2.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/micromark-factory-destination": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/micromark-factory-destination/-/micromark-factory-destination-2.0.1.tgz",
++      "integrity": "sha512-Xe6rDdJlkmbFRExpTOmRj9N3MaWmbAgdpSrBQvCFqhezUn4AHqJHbaEnfbVYYiexVSs//tqOdY/DxhjdCiJnIA==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT",
++      "dependencies": {
++        "micromark-util-character": "^2.0.0",
++        "micromark-util-symbol": "^2.0.0",
++        "micromark-util-types": "^2.0.0"
++      }
++    },
++    "node_modules/micromark-factory-label": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/micromark-factory-label/-/micromark-factory-label-2.0.1.tgz",
++      "integrity": "sha512-VFMekyQExqIW7xIChcXn4ok29YE3rnuyveW3wZQWWqF4Nv9Wk5rgJ99KzPvHjkmPXF93FXIbBp6YdW3t71/7Vg==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT",
++      "dependencies": {
++        "devlop": "^1.0.0",
++        "micromark-util-character": "^2.0.0",
++        "micromark-util-symbol": "^2.0.0",
++        "micromark-util-types": "^2.0.0"
++      }
++    },
++    "node_modules/micromark-factory-space": {
++      "version": "2.1.0",
++      "resolved": "https://registry.npmjs.org/micromark-factory-space/-/micromark-factory-space-2.1.0.tgz",
++      "integrity": "sha512-fS8hnLIjnjvdQIj39Geug8wWsR0HrYZ43KShKxNfwT7t2LOHo/LbWZEzEaSOjwtjdCsjoE6syHhonEzW0zv0+Q==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT",
++      "dependencies": {
++        "micromark-util-character": "^2.0.0",
++        "micromark-util-types": "^2.0.0"
++      }
++    },
++    "node_modules/micromark-factory-title": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/micromark-factory-title/-/micromark-factory-title-2.0.1.tgz",
++      "integrity": "sha512-5bZ+3CjhAd9eChYTHsjy6TGxpOFSKgKKJPJxr293jTbfry2KDoWkhBb6TcPVB4NmzaPhMs1Frm9AZH7OD4Cjzw==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT",
++      "dependencies": {
++        "micromark-factory-space": "^2.0.0",
++        "micromark-util-character": "^2.0.0",
++        "micromark-util-symbol": "^2.0.0",
++        "micromark-util-types": "^2.0.0"
++      }
++    },
++    "node_modules/micromark-factory-whitespace": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/micromark-factory-whitespace/-/micromark-factory-whitespace-2.0.1.tgz",
++      "integrity": "sha512-Ob0nuZ3PKt/n0hORHyvoD9uZhr+Za8sFoP+OnMcnWK5lngSzALgQYKMr9RJVOWLqQYuyn6ulqGWSXdwf6F80lQ==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT",
++      "dependencies": {
++        "micromark-factory-space": "^2.0.0",
++        "micromark-util-character": "^2.0.0",
++        "micromark-util-symbol": "^2.0.0",
++        "micromark-util-types": "^2.0.0"
++      }
++    },
++    "node_modules/micromark-util-character": {
++      "version": "2.1.1",
++      "resolved": "https://registry.npmjs.org/micromark-util-character/-/micromark-util-character-2.1.1.tgz",
++      "integrity": "sha512-wv8tdUTJ3thSFFFJKtpYKOYiGP2+v96Hvk4Tu8KpCAsTMs6yi+nVmGh1syvSCsaxz45J6Jbw+9DD6g97+NV67Q==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT",
++      "dependencies": {
++        "micromark-util-symbol": "^2.0.0",
++        "micromark-util-types": "^2.0.0"
++      }
++    },
++    "node_modules/micromark-util-chunked": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/micromark-util-chunked/-/micromark-util-chunked-2.0.1.tgz",
++      "integrity": "sha512-QUNFEOPELfmvv+4xiNg2sRYeS/P84pTW0TCgP5zc9FpXetHY0ab7SxKyAQCNCc1eK0459uoLI1y5oO5Vc1dbhA==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT",
++      "dependencies": {
++        "micromark-util-symbol": "^2.0.0"
++      }
++    },
++    "node_modules/micromark-util-classify-character": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/micromark-util-classify-character/-/micromark-util-classify-character-2.0.1.tgz",
++      "integrity": "sha512-K0kHzM6afW/MbeWYWLjoHQv1sgg2Q9EccHEDzSkxiP/EaagNzCm7T/WMKZ3rjMbvIpvBiZgwR3dKMygtA4mG1Q==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT",
++      "dependencies": {
++        "micromark-util-character": "^2.0.0",
++        "micromark-util-symbol": "^2.0.0",
++        "micromark-util-types": "^2.0.0"
++      }
++    },
++    "node_modules/micromark-util-combine-extensions": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/micromark-util-combine-extensions/-/micromark-util-combine-extensions-2.0.1.tgz",
++      "integrity": "sha512-OnAnH8Ujmy59JcyZw8JSbK9cGpdVY44NKgSM7E9Eh7DiLS2E9RNQf0dONaGDzEG9yjEl5hcqeIsj4hfRkLH/Bg==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT",
++      "dependencies": {
++        "micromark-util-chunked": "^2.0.0",
++        "micromark-util-types": "^2.0.0"
++      }
++    },
++    "node_modules/micromark-util-decode-numeric-character-reference": {
++      "version": "2.0.2",
++      "resolved": "https://registry.npmjs.org/micromark-util-decode-numeric-character-reference/-/micromark-util-decode-numeric-character-reference-2.0.2.tgz",
++      "integrity": "sha512-ccUbYk6CwVdkmCQMyr64dXz42EfHGkPQlBj5p7YVGzq8I7CtjXZJrubAYezf7Rp+bjPseiROqe7G6foFd+lEuw==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT",
++      "dependencies": {
++        "micromark-util-symbol": "^2.0.0"
++      }
++    },
++    "node_modules/micromark-util-decode-string": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/micromark-util-decode-string/-/micromark-util-decode-string-2.0.1.tgz",
++      "integrity": "sha512-nDV/77Fj6eH1ynwscYTOsbK7rR//Uj0bZXBwJZRfaLEJ1iGBR6kIfNmlNqaqJf649EP0F3NWNdeJi03elllNUQ==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT",
++      "dependencies": {
++        "decode-named-character-reference": "^1.0.0",
++        "micromark-util-character": "^2.0.0",
++        "micromark-util-decode-numeric-character-reference": "^2.0.0",
++        "micromark-util-symbol": "^2.0.0"
++      }
++    },
++    "node_modules/micromark-util-edit-map": {
++      "version": "1.0.0",
++      "resolved": "https://registry.npmjs.org/micromark-util-edit-map/-/micromark-util-edit-map-1.0.0.tgz",
++      "integrity": "sha512-Pa2ljlsEL6sVwFaYeyrOLSYbQt73JvGbPOYFq+9AElXiSnfI5Q4465RRZ1sHv7lDjDOnGRDDaqPXqClqWK/q1Q==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT",
++      "dependencies": {
++        "micromark-util-types": "^2.0.0"
++      }
++    },
++    "node_modules/micromark-util-encode": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/micromark-util-encode/-/micromark-util-encode-2.0.1.tgz",
++      "integrity": "sha512-c3cVx2y4KqUnwopcO9b/SCdo2O67LwJJ/UyqGfbigahfegL9myoEFoDYZgkT7f36T0bLrM9hZTAaAyH+PCAXjw==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT"
++    },
++    "node_modules/micromark-util-html-tag-name": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/micromark-util-html-tag-name/-/micromark-util-html-tag-name-2.0.1.tgz",
++      "integrity": "sha512-2cNEiYDhCWKI+Gs9T0Tiysk136SnR13hhO8yW6BGNyhOC4qYFnwF1nKfD3HFAIXA5c45RrIG1ub11GiXeYd1xA==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT"
++    },
++    "node_modules/micromark-util-normalize-identifier": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/micromark-util-normalize-identifier/-/micromark-util-normalize-identifier-2.0.1.tgz",
++      "integrity": "sha512-sxPqmo70LyARJs0w2UclACPUUEqltCkJ6PhKdMIDuJ3gSf/Q+/GIe3WKl0Ijb/GyH9lOpUkRAO2wp0GVkLvS9Q==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT",
++      "dependencies": {
++        "micromark-util-symbol": "^2.0.0"
++      }
++    },
++    "node_modules/micromark-util-resolve-all": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/micromark-util-resolve-all/-/micromark-util-resolve-all-2.0.1.tgz",
++      "integrity": "sha512-VdQyxFWFT2/FGJgwQnJYbe1jjQoNTS4RjglmSjTUlpUMa95Htx9NHeYW4rGDJzbjvCsl9eLjMQwGeElsqmzcHg==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT",
++      "dependencies": {
++        "micromark-util-types": "^2.0.0"
++      }
++    },
++    "node_modules/micromark-util-sanitize-uri": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/micromark-util-sanitize-uri/-/micromark-util-sanitize-uri-2.0.1.tgz",
++      "integrity": "sha512-9N9IomZ/YuGGZZmQec1MbgxtlgougxTodVwDzzEouPKo3qFWvymFHWcnDi2vzV1ff6kas9ucW+o3yzJK9YB1AQ==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT",
++      "dependencies": {
++        "micromark-util-character": "^2.0.0",
++        "micromark-util-encode": "^2.0.0",
++        "micromark-util-symbol": "^2.0.0"
++      }
++    },
++    "node_modules/micromark-util-subtokenize": {
++      "version": "2.1.0",
++      "resolved": "https://registry.npmjs.org/micromark-util-subtokenize/-/micromark-util-subtokenize-2.1.0.tgz",
++      "integrity": "sha512-XQLu552iSctvnEcgXw6+Sx75GflAPNED1qx7eBJ+wydBb2KCbRZe+NwvIEEMM83uml1+2WSXpBAcp9IUCgCYWA==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT",
++      "dependencies": {
++        "devlop": "^1.0.0",
++        "micromark-util-chunked": "^2.0.0",
++        "micromark-util-symbol": "^2.0.0",
++        "micromark-util-types": "^2.0.0"
++      }
++    },
++    "node_modules/micromark-util-symbol": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/micromark-util-symbol/-/micromark-util-symbol-2.0.1.tgz",
++      "integrity": "sha512-vs5t8Apaud9N28kgCrRUdEed4UJ+wWNvicHLPxCa9ENlYuAY31M0ETy5y1vA33YoNPDFTghEbnh6efaE8h4x0Q==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT"
++    },
++    "node_modules/micromark-util-types": {
++      "version": "2.0.3",
++      "resolved": "https://registry.npmjs.org/micromark-util-types/-/micromark-util-types-2.0.3.tgz",
++      "integrity": "sha512-oxB2Ik03hI0gv+VNn9tnh1t1YEe9MDPptViAEgfdf3YQHsn0pzGTgCdlSCJXcwhqm8phaEuM7zeEu3QQzVBrPg==",
++      "funding": [
++        {
++          "type": "GitHub Sponsors",
++          "url": "https://github.com/sponsors/unifiedjs"
++        },
++        {
++          "type": "OpenCollective",
++          "url": "https://opencollective.com/unified"
++        }
++      ],
++      "license": "MIT"
++    },
++    "node_modules/ms": {
++      "version": "2.1.3",
++      "resolved": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
++      "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
++      "license": "MIT"
++    },
++    "node_modules/nanoid": {
++      "version": "3.3.20",
++      "resolved": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz",
++      "integrity": "sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==",
++      "dev": true,
++      "funding": [
++        {
++          "type": "github",
++          "url": "https://github.com/sponsors/ai"
++        }
++      ],
++      "license": "MIT",
++      "bin": {
++        "nanoid": "bin/nanoid.cjs"
++      },
++      "engines": {
++        "node": "^10 || ^12 || ^13.7 || ^14 || >=15.0.1"
++      }
++    },
++    "node_modules/oxlint": {
++      "version": "1.90.0",
++      "resolved": "https://registry.npmjs.org/oxlint/-/oxlint-1.90.0.tgz",
++      "integrity": "sha512-RkTN9EmgIUpLuhNoLhO3OliMGJlvb3Dk7XVjBZnfoMCHrVpuz5ESd97klfiyYeV7XfA2lNLnDCPMkUI+Qw5How==",
++      "dev": true,
++      "license": "MIT",
++      "bin": {
++        "oxlint": "bin/oxlint"
++      },
++      "engines": {
++        "node": "^20.19.0 || >=22.12.0"
++      },
++      "funding": {
++        "url": "https://github.com/sponsors/oxc-project"
++      },
++      "optionalDependencies": {
++        "@oxlint/binding-android-arm-eabi": "1.90.0",
++        "@oxlint/binding-android-arm64": "1.90.0",
++        "@oxlint/binding-darwin-arm64": "1.90.0",
++        "@oxlint/binding-darwin-x64": "1.90.0",
++        "@oxlint/binding-freebsd-x64": "1.90.0",
++        "@oxlint/binding-linux-arm-gnueabihf": "1.90.0",
++        "@oxlint/binding-linux-arm-musleabihf": "1.90.0",
++        "@oxlint/binding-linux-arm64-gnu": "1.90.0",
++        "@oxlint/binding-linux-arm64-musl": "1.90.0",
++        "@oxlint/binding-linux-ppc64-gnu": "1.90.0",
++        "@oxlint/binding-linux-riscv64-gnu": "1.90.0",
++        "@oxlint/binding-linux-riscv64-musl": "1.90.0",
++        "@oxlint/binding-linux-s390x-gnu": "1.90.0",
++        "@oxlint/binding-linux-x64-gnu": "1.90.0",
++        "@oxlint/binding-linux-x64-musl": "1.90.0",
++        "@oxlint/binding-openharmony-arm64": "1.90.0",
++        "@oxlint/binding-win32-arm64-msvc": "1.90.0",
++        "@oxlint/binding-win32-ia32-msvc": "1.90.0",
++        "@oxlint/binding-win32-x64-msvc": "1.90.0"
++      },
++      "peerDependencies": {
++        "oxlint-tsgolint": ">=7.0.2005",
++        "vite-plus": "*"
++      },
++      "peerDependenciesMeta": {
++        "oxlint-tsgolint": {
++          "optional": true
++        },
++        "vite-plus": {
++          "optional": true
++        }
++      }
++    },
++    "node_modules/parse-entities": {
++      "version": "4.0.2",
++      "resolved": "https://registry.npmjs.org/parse-entities/-/parse-entities-4.0.2.tgz",
++      "integrity": "sha512-GG2AQYWoLgL877gQIKeRPGO1xF9+eG1ujIb5soS5gPvLQ1y2o8FL90w2QWNdf9I361Mpp7726c+lj3U0qK1uGw==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/unist": "^2.0.0",
++        "character-entities-legacy": "^3.0.0",
++        "character-reference-invalid": "^2.0.0",
++        "decode-named-character-reference": "^1.0.0",
++        "is-alphanumerical": "^2.0.0",
++        "is-decimal": "^2.0.0",
++        "is-hexadecimal": "^2.0.0"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
++    "node_modules/parse-entities/node_modules/@types/unist": {
++      "version": "2.0.11",
++      "resolved": "https://registry.npmjs.org/@types/unist/-/unist-2.0.11.tgz",
++      "integrity": "sha512-CmBKiL6NNo/OqgmMn95Fk9Whlp2mtvIv+KNpQKN2F4SjvrEesubTRWGYSg+BnWZOnlCaSTU1sMpsBOzgbYhnsA==",
++      "license": "MIT"
++    },
++    "node_modules/picocolors": {
++      "version": "1.1.1",
++      "resolved": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
++      "integrity": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==",
++      "dev": true,
++      "license": "ISC"
++    },
++    "node_modules/picomatch": {
++      "version": "4.0.7",
++      "resolved": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz",
++      "integrity": "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==",
++      "dev": true,
++      "license": "MIT",
++      "peer": true,
++      "engines": {
++        "node": ">=12"
++      },
++      "funding": {
++        "url": "https://github.com/sponsors/jonschlinkert"
++      }
++    },
++    "node_modules/postcss": {
++      "version": "8.5.32",
++      "resolved": "https://registry.npmjs.org/postcss/-/postcss-8.5.32.tgz",
++      "integrity": "sha512-LJlKCCAUFKOuZxipUdYw1NzIITEsPcgyOG9LkvRJvuKj/bRzbuRY0ARXvL0pWGpsZvn8jku+LMep2eU0seHp8g==",
++      "dev": true,
++      "funding": [
++        {
++          "type": "opencollective",
++          "url": "https://opencollective.com/postcss/"
++        },
++        {
++          "type": "tidelift",
++          "url": "https://tidelift.com/funding/github/npm/postcss"
++        },
++        {
++          "type": "github",
++          "url": "https://github.com/sponsors/ai"
++        }
++      ],
++      "license": "MIT",
++      "dependencies": {
++        "nanoid": "^3.3.20",
++        "picocolors": "^1.1.1",
++        "source-map-js": "^1.2.2"
++      },
++      "engines": {
++        "node": "^10 || ^12 || >=14"
++      }
++    },
++    "node_modules/property-information": {
++      "version": "7.2.0",
++      "resolved": "https://registry.npmjs.org/property-information/-/property-information-7.2.0.tgz",
++      "integrity": "sha512-IAtzIB6sUiWaJYrX9smp3V46pBGbBeLFRGdh25kg1334VcBlD8HzhPeNIWQH9zhGmo2itIe25EHt9dQP7G5hmg==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
++    "node_modules/react": {
++      "version": "19.3.1",
++      "resolved": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
++      "integrity": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==",
+       "license": "MIT",
++      "peer": true,
+       "engines": {
+         "node": ">=0.10.0"
+       }
+@@ -1387,6 +2631,7 @@
+       "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz",
+       "integrity": "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==",
+       "license": "MIT",
++      "peer": true,
+       "dependencies": {
+         "scheduler": "^0.28.0"
+       },
+@@ -1401,11 +2646,39 @@
+       "license": "MIT",
+       "peer": true
+     },
++    "node_modules/react-markdown": {
++      "version": "10.1.0",
++      "resolved": "https://registry.npmjs.org/react-markdown/-/react-markdown-10.1.0.tgz",
++      "integrity": "sha512-qKxVopLT/TyA6BX3Ue5NwabOsAzm0Q7kAPwq6L+wWDwisYs7R8vZ0nRXqq6rkueboxpkjvLGU9fWifiX/ZZFxQ==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/hast": "^3.0.0",
++        "@types/mdast": "^4.0.0",
++        "devlop": "^1.0.0",
++        "hast-util-to-jsx-runtime": "^2.0.0",
++        "html-url-attributes": "^3.0.0",
++        "mdast-util-to-hast": "^13.0.0",
++        "remark-parse": "^11.0.0",
++        "remark-rehype": "^11.0.0",
++        "unified": "^11.0.0",
++        "unist-util-visit": "^5.0.0",
++        "vfile": "^6.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      },
++      "peerDependencies": {
++        "@types/react": ">=18",
++        "react": ">=18"
++      }
++    },
+     "node_modules/react-redux": {
+       "version": "9.3.1",
+       "resolved": "https://registry.npmjs.org/react-redux/-/react-redux-9.3.1.tgz",
+       "integrity": "sha512-vxMLT0lalUjbZPkoTepWyKAZbjIIFssNx/CEL9lTfwQBU6XpkGSmCNdcCIrkOBUgB68uftZMnbXVb6DwGnhRKQ==",
+       "license": "MIT",
++      "peer": true,
+       "dependencies": {
+         "@types/use-sync-external-store": "^0.0.6",
+         "use-sync-external-store": "^1.4.0"
+@@ -1458,7 +2731,8 @@
+       "version": "5.0.1",
+       "resolved": "https://registry.npmjs.org/redux/-/redux-5.0.1.tgz",
+       "integrity": "sha512-M9/ELqF6fy8FwmkpnF0S3YKOqMyoWJ4+CS5Efg2ct3oY9daQvd/Pc71FpGZsVsbl3Cpb+IIcjBDUnnyBdQbq4w==",
+-      "license": "MIT"
++      "license": "MIT",
++      "peer": true
+     },
+     "node_modules/redux-thunk": {
+       "version": "3.1.0",
+@@ -1469,6 +2743,72 @@
+         "redux": "^5.0.0"
+       }
+     },
++    "node_modules/remark-gfm": {
++      "version": "4.0.1",
++      "resolved": "https://registry.npmjs.org/remark-gfm/-/remark-gfm-4.0.1.tgz",
++      "integrity": "sha512-1quofZ2RQ9EWdeN34S79+KExV1764+wCUGop5CPL1WGdD0ocPpu91lzPGbwWMECpEpd42kJGQwzRfyov9j4yNg==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/mdast": "^4.0.0",
++        "mdast-util-gfm": "^3.0.0",
++        "micromark-extension-gfm": "^3.0.0",
++        "remark-parse": "^11.0.0",
++        "remark-stringify": "^11.0.0",
++        "unified": "^11.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/remark-parse": {
++      "version": "11.0.0",
++      "resolved": "https://registry.npmjs.org/remark-parse/-/remark-parse-11.0.0.tgz",
++      "integrity": "sha512-FCxlKLNGknS5ba/1lmpYijMUzX2esxW5xQqjWxw2eHFfS2MSdaHVINFmhjo+qN1WhZhNimq0dZATN9pH0IDrpA==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/mdast": "^4.0.0",
++        "mdast-util-from-markdown": "^2.0.0",
++        "micromark-util-types": "^2.0.0",
++        "unified": "^11.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/remark-rehype": {
++      "version": "11.1.2",
++      "resolved": "https://registry.npmjs.org/remark-rehype/-/remark-rehype-11.1.2.tgz",
++      "integrity": "sha512-Dh7l57ianaEoIpzbp0PC9UKAdCSVklD8E5Rpw7ETfbTl3FqcOOgq5q2LVDhgGCkaBv7p24JXikPdvhhmHvKMsw==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/hast": "^3.0.0",
++        "@types/mdast": "^4.0.0",
++        "mdast-util-to-hast": "^13.0.0",
++        "unified": "^11.0.0",
++        "vfile": "^6.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/remark-stringify": {
++      "version": "11.0.0",
++      "resolved": "https://registry.npmjs.org/remark-stringify/-/remark-stringify-11.0.0.tgz",
++      "integrity": "sha512-1OSmLd3awB/t8qdoEOMazZkNsfVTeY4fTsgzcQFdXNq8ToTN4ZGwrMnlda4K6smTFKD+GRV6O48i6Z4iKgPPpw==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/mdast": "^4.0.0",
++        "mdast-util-to-markdown": "^2.0.0",
++        "unified": "^11.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
+     "node_modules/reselect": {
+       "version": "5.2.0",
+       "resolved": "https://registry.npmjs.org/reselect/-/reselect-5.2.0.tgz",
+@@ -1525,6 +2865,39 @@
+         "node": ">=0.10.0"
+       }
+     },
++    "node_modules/space-separated-tokens": {
++      "version": "2.0.2",
++      "resolved": "https://registry.npmjs.org/space-separated-tokens/-/space-separated-tokens-2.0.2.tgz",
++      "integrity": "sha512-PEGlAwrG8yXGXRjW32fGbg66JAlOAwbObuqVoJpv/mRgoWDQfgH1wDPvtzWyUSNAXBGSk8h755YDbbcEy3SH2Q==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
++    "node_modules/stringify-entities": {
++      "version": "4.0.5",
++      "resolved": "https://registry.npmjs.org/stringify-entities/-/stringify-entities-4.0.5.tgz",
++      "integrity": "sha512-jNuI2fNNw5ecxrWmgm90R3iH0Kc/94AQwoQWoSUYphWzvmUA2pjFG34H56Z7Z3FkvH3FpYwwewKAa97oQnPFhw==",
++      "license": "MIT",
++      "dependencies": {
++        "character-entities-html4": "^2.0.0",
++        "character-entities-legacy": "^3.0.0"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
++    "node_modules/style-to-object": {
++      "version": "2.0.2",
++      "resolved": "https://registry.npmjs.org/style-to-object/-/style-to-object-2.0.2.tgz",
++      "integrity": "sha512-QmbXPUylqU80HAgTOJeEOdbA40W9KtxmjMhQy+tq+b8F2aoh3aQLuy82hh2jm2qsC9hR9eI0+eQidTMydKcqRA==",
++      "license": "MIT",
++      "dependencies": {
++        "inline-style-parser": "0.2.9"
++      }
++    },
+     "node_modules/tiny-invariant": {
+       "version": "1.3.3",
+       "resolved": "https://registry.npmjs.org/tiny-invariant/-/tiny-invariant-1.3.3.tgz",
+@@ -1548,6 +2921,113 @@
+         "url": "https://github.com/sponsors/SuperchupuDev"
+       }
+     },
++    "node_modules/trim-lines": {
++      "version": "3.0.1",
++      "resolved": "https://registry.npmjs.org/trim-lines/-/trim-lines-3.0.1.tgz",
++      "integrity": "sha512-kRj8B+YHZCc9kQYdWfJB2/oUl9rA99qbowYYBtr4ui4mZyAQ2JpvVBd/6U2YloATfqBhBTSMhTpgBHtU0Mf3Rg==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
++    "node_modules/trough": {
++      "version": "2.2.0",
++      "resolved": "https://registry.npmjs.org/trough/-/trough-2.2.0.tgz",
++      "integrity": "sha512-tmMpK00BjZiUyVyvrBK7knerNgmgvcV/KLVyuma/SC+TQN167GrMRciANTz09+k3zW8L8t60jWO1GpfkZdjTaw==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
++    },
++    "node_modules/unified": {
++      "version": "11.0.5",
++      "resolved": "https://registry.npmjs.org/unified/-/unified-11.0.5.tgz",
++      "integrity": "sha512-xKvGhPWw3k84Qjh8bI3ZeJjqnyadK+GEFtazSfZv/rKeTkTjOJho6mFqh2SM96iIcZokxiOpg78GazTSg8+KHA==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/unist": "^3.0.0",
++        "bail": "^2.0.0",
++        "devlop": "^1.0.0",
++        "extend": "^3.0.0",
++        "is-plain-obj": "^4.0.0",
++        "trough": "^2.0.0",
++        "vfile": "^6.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/unist-util-is": {
++      "version": "6.0.1",
++      "resolved": "https://registry.npmjs.org/unist-util-is/-/unist-util-is-6.0.1.tgz",
++      "integrity": "sha512-LsiILbtBETkDz8I9p1dQ0uyRUWuaQzd/cuEeS1hoRSyW5E5XGmTzlwY1OrNzzakGowI9Dr/I8HVaw4hTtnxy8g==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/unist": "^3.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/unist-util-position": {
++      "version": "5.0.0",
++      "resolved": "https://registry.npmjs.org/unist-util-position/-/unist-util-position-5.0.0.tgz",
++      "integrity": "sha512-fucsC7HjXvkB5R3kTCO7kUjRdrS0BJt3M/FPxmHMBOm8JQi2BsHAHFsy27E0EolP8rp0NzXsJ+jNPyDWvOJZPA==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/unist": "^3.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/unist-util-stringify-position": {
++      "version": "4.0.0",
++      "resolved": "https://registry.npmjs.org/unist-util-stringify-position/-/unist-util-stringify-position-4.0.0.tgz",
++      "integrity": "sha512-0ASV06AAoKCDkS2+xw5RXJywruurpbC4JZSm7nr7MOt1ojAzvyyaO+UxZf18j8FCF6kmzCZKcAgN/yu2gm2XgQ==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/unist": "^3.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/unist-util-visit": {
++      "version": "5.2.0",
++      "resolved": "https://registry.npmjs.org/unist-util-visit/-/unist-util-visit-5.2.0.tgz",
++      "integrity": "sha512-fpsYs/VVoZxfGY9/j3FQpZmN8wdLJaV1Pt38AaJNZu9uKIHcFU3halCdBveEq1HGKO1OEfJY65w1zvoFV1b3qQ==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/unist": "^3.0.0",
++        "unist-util-is": "^6.0.0",
++        "unist-util-visit-parents": "^6.1.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/unist-util-visit-parents": {
++      "version": "6.1.0",
++      "resolved": "https://registry.npmjs.org/unist-util-visit-parents/-/unist-util-visit-parents-6.1.0.tgz",
++      "integrity": "sha512-vKXxz6O38sKDj1mtx/k2cWvkkFBuYGx6uGrlzBkVeWCRF/F8sdI0j3Wbkz/5rVNRRuVc8UrgRdbCxNhmYXgP3w==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/unist": "^3.0.0",
++        "unist-util-is": "^6.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
+     "node_modules/use-sync-external-store": {
+       "version": "1.7.0",
+       "resolved": "https://registry.npmjs.org/use-sync-external-store/-/use-sync-external-store-1.7.0.tgz",
+@@ -1557,6 +3037,34 @@
+         "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+       }
+     },
++    "node_modules/vfile": {
++      "version": "6.0.3",
++      "resolved": "https://registry.npmjs.org/vfile/-/vfile-6.0.3.tgz",
++      "integrity": "sha512-KzIbH/9tXat2u30jf+smMwFCsno4wHVdNmzFyL+T/L3UGqqk6JKfVqOFOZEpZSHADH1k40ab6NUIXZq422ov3Q==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/unist": "^3.0.0",
++        "vfile-message": "^4.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/vfile-message": {
++      "version": "4.0.4",
++      "resolved": "https://registry.npmjs.org/vfile-message/-/vfile-message-4.0.4.tgz",
++      "integrity": "sha512-66ycRswIkNmHH9PHku7ADtv5RVwgIrOcuv3J8Svz6h4qgGRrKVa+9/neuKyJZUXyOpYwLTvS+whZ4R2urHHgQg==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/unist": "^3.0.0",
++        "unist-util-stringify-position": "^4.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
+     "node_modules/victory-vendor": {
+       "version": "37.4.1",
+       "resolved": "https://registry.npmjs.org/victory-vendor/-/victory-vendor-37.4.1.tgz",
+@@ -1585,6 +3093,7 @@
+       "integrity": "sha512-z1YpjieJ9g0ebTmQpLBv/oq9E3F9EIlOe+7LahW8SrE3LTiG3udBRUXQOlYXP9b+IC2q2phHeVxj9xGlw34OEQ==",
+       "dev": true,
+       "license": "MIT",
++      "peer": true,
+       "dependencies": {
+         "lightningcss": "^1.33.0",
+         "picomatch": "^4.0.7",
+@@ -1656,6 +3165,16 @@
+           "optional": true
+         }
+       }
++    },
++    "node_modules/zwitch": {
++      "version": "2.0.4",
++      "resolved": "https://registry.npmjs.org/zwitch/-/zwitch-2.0.4.tgz",
++      "integrity": "sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wooorm"
++      }
+     }
+   }
+ }
+diff --git a/frontend/package.json b/frontend/package.json
+index d3cc36e..7ff9ddd 100644
+--- a/frontend/package.json
++++ b/frontend/package.json
+@@ -12,7 +12,9 @@
+   "dependencies": {
+     "react": "^19.3.1",
+     "react-dom": "^19.3.1",
+-    "recharts": "^3.10.1"
++    "react-markdown": "^10.1.0",
++    "recharts": "^3.10.1",
++    "remark-gfm": "^4.0.1"
+   },
+   "devDependencies": {
+     "@types/react": "^19.3.0",
+diff --git a/frontend/src/App.jsx b/frontend/src/App.jsx
+index 6f55b9b..20f8c55 100644
+--- a/frontend/src/App.jsx
++++ b/frontend/src/App.jsx
+@@ -1,9 +1,10 @@
+ import { useEffect, useState } from 'react'
+-import { obtenerEstado } from './api'
++import { obtenerEstado, obtenerEstadoAgente } from './api'
+ import AnalisisTexto from './components/AnalisisTexto'
+ import AnalisisArchivo from './components/AnalisisArchivo'
+ import Restaurantes from './components/Restaurantes'
+ import Metricas from './components/Metricas'
++import Agente from './components/Agente'
+ 
+ // Pestañas de la aplicación
+ const PESTANAS = [
+@@ -11,15 +12,18 @@ const PESTANAS = [
+   { id: 'texto', nombre: 'Analizar reseña', componente: AnalisisTexto },
+   { id: 'archivo', nombre: 'Subir archivo', componente: AnalisisArchivo },
+   { id: 'metricas', nombre: 'Métricas del modelo', componente: Metricas },
++  { id: 'agente', nombre: 'Agente', componente: Agente },
+ ]
+ 
+ export default function App() {
+   const [activa, setActiva] = useState('texto')
+   const [estado, setEstado] = useState(null)
++  const [estadoAgente, setEstadoAgente] = useState(null)
+ 
+   // Al abrir la app, consulta /health para saber si la API responde y qué modelo usa
+   useEffect(() => {
+     obtenerEstado().then(setEstado).catch(() => setEstado({ status: 'error' }))
++    obtenerEstadoAgente().then(setEstadoAgente).catch(() => setEstadoAgente({ status: 'error' }))
+   }, [])
+ 
+   // Componente de la pestaña seleccionada
+@@ -30,7 +34,7 @@ export default function App() {
+       <header>
+         <h1>Análisis de sentimiento de reseñas</h1>
+         <p className="subtitulo">Restaurantes de Lima · negativo, neutro o positivo</p>
+-        <EstadoApi estado={estado} />
++        <EstadoApi estado={estado} /> <EstadoAgente estado={estadoAgente} />
+       </header>
+ 
+       <nav className="pestanas">
+@@ -57,4 +61,11 @@ function EstadoApi({ estado }) {
+       API conectada · modelo {estado.modelo === 'demo' ? 'de prueba' : 'entrenado'}
+     </span>
+   )
+-}
+\ No newline at end of file
++}
++
++// Indicador del agente (proyecto final): ¿responde :8001?
++function EstadoAgente({ estado }) {
++  if (!estado) return <span className="estado">Agente: conectando…</span>
++  if (estado.status !== 'ok') return <span className="estado error">Agente sin conexión</span>
++  return <span className="estado ok">Agente conectado</span>
++}
+diff --git a/frontend/src/api.js b/frontend/src/api.js
+index 2eb1416..cbafb73 100644
+--- a/frontend/src/api.js
++++ b/frontend/src/api.js
+@@ -38,3 +38,14 @@ export function obtenerRestaurantes(buscar = '', distrito = '') {
+ }
+ export const obtenerDistritos = () => fetch('/api/restaurantes/distritos').then(procesar)
+ export const obtenerRestaurante = (id) => fetch(`/api/restaurantes/${id}`).then(procesar)
++
++// Agente «Analista de reputación» (proyecto final): el proxy de Vite redirige /agente a :8001
++export function consultarAgente(consulta) {
++  return fetch('/agente', {
++    method: 'POST',
++    headers: { 'Content-Type': 'application/json' },
++    body: JSON.stringify(consulta),
++  }).then(procesar)
++}
++export const obtenerEjecuciones = (ultimas = 20) => fetch(`/agente/ejecuciones?ultimas=${ultimas}`).then(procesar)
++export const obtenerEstadoAgente = () => fetch('/agente/salud').then(procesar)
+diff --git a/frontend/src/components/Agente.jsx b/frontend/src/components/Agente.jsx
+new file mode 100644
+index 0000000..033919d
+--- /dev/null
++++ b/frontend/src/components/Agente.jsx
+@@ -0,0 +1,267 @@
++// Pestaña «Agente»: chat con el Analista de reputación (proyecto final, API en :8001).
++// La memoria de la conversación vive aquí: el historial (últimos 6 turnos) y el `pendiente`
++// (opciones de un nombre ambiguo) viajan con cada consulta; el backend no guarda nada.
++import { useEffect, useRef, useState } from 'react'
++import ReactMarkdown from 'react-markdown'
++import remarkGfm from 'remark-gfm'
++import { consultarAgente, obtenerEjecuciones } from '../api'
++import InformeAgente from './InformeAgente'
++
++const MAX_CARACTERES = 500
++const MAX_TURNOS = 6
++
++const EJEMPLOS = [
++  '¿Cómo está la reputación de Mangos Restaurante?',
++  '¿De qué se quejan en Cala Restaurante?',
++  'Compara Mangos Restaurante con Cala Restaurante en atención',
++]
++
++// Lo que hace el agente mientras se espera (la API responde todo al final)
++const PASOS = [
++  'Entendiendo la pregunta…',
++  'Clasificando las reseñas con el modelo de sentimiento…',
++  'Extractores por aspecto trabajando en paralelo…',
++  'Verificando que cada cita esté en su reseña…',
++  'Preparando el plan de mejora…',
++  'Redactando el resumen…',
++]
++
++export default function Agente() {
++  const [mensajes, setMensajes] = useState([]) // {rol: 'dueno'|'agente', texto, respuesta?, falla?}
++  const [entrada, setEntrada] = useState('')
++  const [pendiente, setPendiente] = useState(null)
++  const [cargando, setCargando] = useState(false)
++  const [verRegistro, setVerRegistro] = useState(false)
++  const final = useRef(null)
++
++  // Con llaves: el efecto no debe devolver nada (scrollIntoView devuelve una Promise en Chrome reciente)
++  useEffect(() => {
++    final.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
++  }, [mensajes, cargando])
++
++  async function enviar(texto) {
++    if (cargando) return
++    // Memoria corta: solo turnos reales (no las fallas de conexión), con tope
++    const historial = mensajes
++      .filter((m) => !m.falla)
++      .slice(-MAX_TURNOS)
++      .map(({ rol, texto }) => ({ rol, texto }))
++    setMensajes((m) => [...m, { rol: 'dueno', texto }])
++    setEntrada('')
++    setCargando(true)
++    try {
++      const respuesta = await consultarAgente({ mensaje: texto, historial, pendiente })
++      setPendiente(respuesta.pendiente)
++      setMensajes((m) => [...m, { rol: 'agente', texto: respuesta.markdown, respuesta }])
++    } catch {
++      setMensajes((m) => [...m, {
++        rol: 'agente',
++        falla: true,
++        texto: 'No pude conectar con el agente. Verifique que su API esté corriendo en el puerto 8001.',
++      }])
++    } finally {
++      setCargando(false)
++    }
++  }
++
++  function nuevaConversacion() {
++    setMensajes([])
++    setPendiente(null)
++    setEntrada('')
++  }
++
++  const largo = entrada.length > MAX_CARACTERES
++
++  return (
++    <section className="agente">
++      <div className="tarjeta">
++        <h2>Analista de reputación</h2>
++        <p className="ayuda">
++          Pregunte cómo ven los clientes a su restaurante o compárelo con otro. El agente clasifica las
++          reseñas con el modelo de sentimiento, extrae quejas y fortalezas por aspecto con citas verificadas
++          y propone un plan de mejora.
++        </p>
++        {mensajes.length === 0 && (
++          <div className="ejemplos">
++            Ejemplos:
++            {EJEMPLOS.map((e) => (
++              <button key={e} className="chip" onClick={() => enviar(e)}>{e}</button>
++            ))}
++          </div>
++        )}
++      </div>
++
++      <div className="chat">
++        {mensajes.map((m, i) => (
++          <Mensaje key={i} mensaje={m} onElegir={enviar} activo={i === mensajes.length - 1 && !cargando} />
++        ))}
++        {cargando && <Progreso />}
++        <div ref={final} />
++      </div>
++
++      <div className="caja-mensaje">
++        <textarea
++          value={entrada}
++          onChange={(e) => setEntrada(e.target.value)}
++          onKeyDown={(e) => {
++            if (e.key === 'Enter' && !e.shiftKey && entrada.trim() && !largo) {
++              e.preventDefault()
++              enviar(entrada.trim())
++            }
++          }}
++          placeholder={pendiente ? 'Indique el número o el nombre del restaurante…' : 'Escriba su pregunta…'}
++          rows={2}
++          disabled={cargando}
++        />
++        <div className="acciones">
++          <button className="primario" onClick={() => enviar(entrada.trim())} disabled={cargando || !entrada.trim() || largo}>
++            {cargando ? 'Analizando…' : 'Enviar'}
++          </button>
++          <span className={`contador ${largo ? 'excedido' : ''}`}>{entrada.length} / {MAX_CARACTERES}</span>
++          <span className="separador" />
++          <button className="chip" onClick={nuevaConversacion} disabled={cargando}>Nueva conversación</button>
++          <button className="chip" onClick={() => setVerRegistro((v) => !v)}>
++            {verRegistro ? 'Ocultar registro' : 'Ver registro'}
++          </button>
++        </div>
++      </div>
++
++      {verRegistro && <Registro actualizarCon={mensajes.length} />}
++    </section>
++  )
++}
++
++// Una burbuja del chat. Si la respuesta trae `datos`, el informe se dibuja con colores;
++// si no (saludo, pregunta, error), se muestra el texto.
++function Mensaje({ mensaje, onElegir, activo }) {
++  if (mensaje.rol === 'dueno') {
++    return <div className="burbuja dueno">{mensaje.texto}</div>
++  }
++  const r = mensaje.respuesta
++  const clase = mensaje.falla || r?.tipo === 'error' ? 'error' : r?.tipo === 'informe_parcial' ? 'parcial' : ''
++  return (
++    <div className={`burbuja agente ${clase} ${r?.datos ? 'con-informe' : ''}`}>
++      {r?.datos ? <InformeAgente datos={r.datos} /> : r?.pendiente ? (
++        <Opciones pendiente={r.pendiente} activo={activo} onElegir={onElegir} />
++      ) : (
++        <div className="markdown">
++          {clase === 'error' && <span className="icono-error">⚠</span>}
++          <ReactMarkdown remarkPlugins={[remarkGfm]}>{mensaje.texto}</ReactMarkdown>
++        </div>
++      )}
++      {r && <Detalle ejecucion={r.ejecucion} />}
++    </div>
++  )
++}
++
++// Nombre ambiguo: cada opción es un botón grande con su distrito
++function Opciones({ pendiente, activo, onElegir }) {
++  return (
++    <div className="opciones-ambiguo">
++      <p>🔎 Encontré varios restaurantes con «<b>{pendiente.nombre_ambiguo}</b>». ¿A cuál se refiere?</p>
++      <div className="opciones">
++        {pendiente.opciones.map((o, i) => (
++          <button key={o.id} className="opcion" onClick={() => onElegir(o.nombre)} disabled={!activo}>
++            <span className="opcion-numero">{i + 1}</span>
++            <span><b>{o.nombre}</b>{o.distrito && <small>📍 {o.distrito}</small>}</span>
++          </button>
++        ))}
++      </div>
++      {activo && <p className="vacio">También puede escribir el número o el nombre.</p>}
++    </div>
++  )
++}
++
++// Progreso mientras el agente trabaja: los pasos de la cadena, con ✓ en los ya pasados
++function Progreso() {
++  const [paso, setPaso] = useState(0)
++  useEffect(() => {
++    const t = setInterval(() => setPaso((p) => Math.min(p + 1, PASOS.length - 1)), 4000)
++    return () => clearInterval(t)
++  }, [])
++  return (
++    <div className="burbuja agente progreso">
++      {PASOS.map((texto, i) => (
++        <div key={texto} className={i < paso ? 'hecho' : i === paso ? 'actual' : 'pendiente'}>
++          {i < paso ? '✓' : i === paso ? <span className="girando">◐</span> : '○'} {texto}
++        </div>
++      ))}
++    </div>
++  )
++}
++
++const ms = (n) => (n >= 1000 ? `${(n / 1000).toFixed(1)} s` : `${n} ms`)
++
++function paralelo(p) {
++  const partes = [
++    p.extractores
++      ? `${p.extractores} extractores en ${ms(p.ms_paralelo)} (en serie: ${ms(p.ms_suma_individual)})`
++      : 'sin extraer',
++  ]
++  if (p.extractores_fallidos?.length) partes.push(`${p.extractores_fallidos.length} fallidos`)
++  if (p.desde_cache?.length) partes.push(`desde caché: ${p.desde_cache.join(', ')}`)
++  return partes.join(' · ')
++}
++
++// Detalle de una ejecución (lo mismo que la línea de auditoría): ruta, API, cadena, compuertas, costo
++function Detalle({ ejecucion: e }) {
++  if (!e) return null
++  const d = e.decision ?? {}
++  const c = e.compuertas ?? {}
++  const p = e.paralelo ?? {}
++  const filas = [
++    ['🧭 Ruta', d.ruta ? `${d.ruta} (${d.origen})${d.foco && d.foco !== 'general' ? ` · foco ${d.foco}` : ''}` : `entrada ${e.entrada?.validacion}`],
++    e.salida?.motivo && ['🏷 Motivo', e.salida.motivo],
++    e.api?.length > 0 && ['🔧 API', e.api.map((a) => `${a.endpoint} ${a.ok ? '✓' : '✗'} ${ms(a.ms)} (${a.resumen})`).join(' · ')],
++    e.cadena?.length > 0 && ['⛓ Cadena', e.cadena.map((s) => `${s.paso}${s.ms >= 100 ? ` ${ms(s.ms)}` : ''}`).join(' → ')],
++    p.extractores !== undefined && ['⚡ Paralelo', paralelo(p)],
++    c.hallazgos !== undefined && ['🛡 Compuertas', `${c.hallazgos} hallazgos · ${c.descartes?.length ?? 0} citas descartadas · ${c.acciones_plan} acciones válidas${c.corte ? ` · corte: ${c.corte}` : ''}`],
++    ['💰 Costo', `${e.costo?.llamadas_modelo ?? 0} llamadas al modelo · USD ${(e.costo?.costo_usd ?? 0).toFixed(4)} · ${e.segundos} s`],
++    e.errores?.length > 0 && ['❌ Errores', e.errores.join(' · ')],
++  ].filter(Boolean)
++  return (
++    <details className="detalle">
++      <summary>Detalle de la ejecución <code>{e.id_ejecucion}</code></summary>
++      <dl>
++        {filas.map(([k, v]) => (
++          <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
++        ))}
++      </dl>
++    </details>
++  )
++}
++
++// Registro de ejecuciones (auditoría del agente): se actualiza tras cada mensaje
++function Registro({ actualizarCon }) {
++  const [datos, setDatos] = useState(null)
++  const [error, setError] = useState('')
++  const cargar = () => obtenerEjecuciones(20).then((d) => { setDatos(d); setError('') }).catch((e) => setError(e.message))
++  useEffect(() => { cargar() }, [actualizarCon])
++
++  return (
++    <div className="tarjeta">
++      <h3>Registro de ejecuciones (últimas 20) <button className="chip" onClick={cargar}>Actualizar</button></h3>
++      {error && <p className="mensaje-error">⚠ {error}</p>}
++      {datos && datos.total === 0 && <p className="vacio">Todavía no hay ejecuciones.</p>}
++      {datos && datos.total > 0 && (
++        <table>
++          <thead>
++            <tr><th>Hora</th><th>Mensaje</th><th>Resultado</th><th>Llamadas</th><th>USD</th><th>Errores</th></tr>
++          </thead>
++          <tbody>
++            {datos.ejecuciones.map((e) => (
++              <tr key={e.id_ejecucion}>
++                <td>{e.fecha.slice(11)}</td>
++                <td>{e.entrada.mensaje.slice(0, 50) || <em>(vacío)</em>}</td>
++                <td>{e.salida.tipo}{e.salida.motivo ? ` · ${e.salida.motivo}` : ''}</td>
++                <td>{e.costo.llamadas_modelo}</td>
++                <td>{e.costo.costo_usd.toFixed(4)}</td>
++                <td>{e.errores.length || ''}</td>
++              </tr>
++            ))}
++          </tbody>
++        </table>
++      )}
++    </div>
++  )
++}
+diff --git a/frontend/src/components/InformeAgente.jsx b/frontend/src/components/InformeAgente.jsx
+new file mode 100644
+index 0000000..5013f48
+--- /dev/null
++++ b/frontend/src/components/InformeAgente.jsx
+@@ -0,0 +1,233 @@
++// Informe del Analista de reputación dibujado con colores, a partir de `respuesta.datos`.
++// Rojo = quejas / negativo · verde = fortalezas / positivo · gris = neutro · azul = plan · amarillo = avisos
++import { COLORES } from './Probabilidades'
++
++const ETIQUETAS = { negativo: 'negativo', neutro: 'neutro', positivo: 'positivo' }
++const pct = (v) => `${Math.round(v)}%`
++
++export default function InformeAgente({ datos }) {
++  if (datos.tipo === 'parcial') return <Parcial datos={datos} />
++  if (datos.tipo === 'comparacion') return <Comparacion datos={datos} />
++  return <Individual datos={datos} />
++}
++
++// ------------------------------------------------------------------ piezas
++
++function Encabezado({ icono, titulo, sub }) {
++  return (
++    <div className="inf-encabezado">
++      <h2>{icono} {titulo}</h2>
++      {sub && <span className="inf-sub">{sub}</span>}
++    </div>
++  )
++}
++
++function subRestaurante(r) {
++  return `${r.distrito ? `${r.distrito} · ` : ''}${r.resenas} reseñas · modelo ${r.modelo || 'del primer parcial'}`
++}
++
++// Barra apilada negativo | neutro | positivo, con la cifra dentro si cabe
++export function BarraSentimiento({ porcentajes, etiqueta }) {
++  return (
++    <div className="inf-sentimiento">
++      {etiqueta && <span className="inf-sent-etiqueta">{etiqueta}</span>}
++      <div className="inf-barra">
++        {Object.keys(ETIQUETAS).map((clase) => (
++          porcentajes[clase] > 0 && (
++            <div key={clase} style={{ width: `${porcentajes[clase]}%`, background: COLORES[clase] }}
++              title={`${ETIQUETAS[clase]}: ${porcentajes[clase].toFixed(1)} %`}>
++              {porcentajes[clase] >= 9 && pct(porcentajes[clase])}
++            </div>
++          )
++        ))}
++      </div>
++    </div>
++  )
++}
++
++function Leyenda() {
++  return (
++    <div className="leyenda">
++      {Object.keys(ETIQUETAS).map((c) => <span key={c}><i style={{ background: COLORES[c] }} />{ETIQUETAS[c]}</span>)}
++    </div>
++  )
++}
++
++function Resumen({ texto }) {
++  return texto ? <div className="inf-resumen"><strong>💬 En pocas palabras</strong><p>{texto}</p></div> : null
++}
++
++function Avisos({ avisos }) {
++  if (!avisos?.length) return null
++  return <div className="inf-avisos">{avisos.map((a) => <div key={a}>⚠ {a}</div>)}</div>
++}
++
++// Barras divergentes: quejas hacia la izquierda (rojo), elogios hacia la derecha (verde)
++function Aspectos({ aspectos }) {
++  const maximo = Math.max(1, ...aspectos.flatMap((a) => [a.quejas, a.elogios]))
++  return (
++    <div className="inf-seccion">
++      <div className="inf-aspectos-cabecera">
++        <h3>Por aspecto</h3>
++        <span><b className="rojo">◄ quejas</b> · <b className="verde">elogios ►</b></span>
++      </div>
++      {aspectos.map((a) => (
++        <div key={a.aspecto} className={`inf-aspecto ${a.foco ? 'foco' : ''}`}>
++          <span className="inf-aspecto-nombre">{a.nombre}{a.foco && <span className="inf-insignia">★ su pregunta</span>}</span>
++          {a.sin_datos ? <span className="inf-sin-datos">sin datos (falló el extractor)</span> : (
++            <>
++              <div className="inf-lado izquierda">
++                {a.quejas > 0 && <span className="num rojo">{a.quejas}</span>}
++                <div className="inf-tira queja" style={{ width: `${(a.quejas / maximo) * 100}%` }} />
++              </div>
++              <div className="inf-lado derecha">
++                <div className="inf-tira elogio" style={{ width: `${(a.elogios / maximo) * 100}%` }} />
++                {a.elogios > 0 && <span className="num verde">{a.elogios}</span>}
++              </div>
++            </>
++          )}
++        </div>
++      ))}
++    </div>
++  )
++}
++
++function Hallazgos({ titulo, items, tono, vacio }) {
++  return (
++    <div className="inf-columna">
++      <h3 className={tono === 'queja' ? 'rojo' : 'verde'}>{titulo}</h3>
++      {items.length === 0 && <p className="vacio">{vacio}</p>}
++      {items.map((h) => (
++        <div key={h.aspecto} className={`inf-hallazgo ${tono}`}>
++          <div className="inf-hallazgo-cabecera">
++            <b>{h.nombre}</b>
++            {h.n !== undefined && <span className="inf-contador">{h.n} reseñas</span>}
++          </div>
++          {h.citas.map((c) => <q key={c}>{c}</q>)}
++        </div>
++      ))}
++    </div>
++  )
++}
++
++function Plan({ plan }) {
++  if (!plan?.acciones?.length) return null
++  return (
++    <div className="inf-seccion">
++      <h3 className="azul">🔵 {plan.titulo}</h3>
++      {plan.acciones.map((a, i) => (
++        <div key={a.aspecto} className="inf-accion">
++          <span className="inf-numero">{i + 1}</span>
++          <div>
++            <div className="inf-accion-aspecto">{a.nombre}</div>
++            <p>{a.accion}</p>
++            <details><summary>¿Por qué?</summary><p>{a.por_que}</p></details>
++          </div>
++        </div>
++      ))}
++    </div>
++  )
++}
++
++// ---------------------------------------------------------------- informes
++
++function Individual({ datos }) {
++  const [r] = datos.restaurantes
++  const quejas = <Hallazgos key="q" titulo="🔴 Lo que más molesta" items={datos.quejas} tono="queja"
++    vacio="No hay quejas respaldadas por al menos dos reseñas." />
++  const fortalezas = <Hallazgos key="f" titulo="🟢 Lo que más valoran" items={datos.fortalezas} tono="elogio"
++    vacio="No hay fortalezas respaldadas por al menos dos reseñas." />
++  return (
++    <div className="informe">
++      <Encabezado icono="🍽" titulo={r.nombre} sub={subRestaurante(r)} />
++      <Resumen texto={datos.resumen} />
++      <BarraSentimiento porcentajes={r.porcentajes} />
++      <Leyenda />
++      <Avisos avisos={datos.avisos} />
++      <Aspectos aspectos={datos.aspectos} />
++      <div className="inf-columnas">{datos.foco === 'fortalezas' ? [fortalezas, quejas] : [quejas, fortalezas]}</div>
++      <Plan plan={datos.plan} />
++    </div>
++  )
++}
++
++const MEJOR = {
++  dueno: (c) => <span className="inf-medalla verde">🟢 {c.dueno}</span>,
++  otro: (c) => <span className="inf-medalla rojo">🔴 {c.otro}</span>, // malo para el dueño
++  parejo: () => <span className="inf-medalla gris">parejo</span>,
++  sin_datos: () => <span className="inf-medalla gris">sin datos</span>,
++}
++
++function Balance({ lado }) {
++  if (lado.balance === null) return <span className="inf-sin-datos">sin datos</span>
++  const clase = lado.balance > 0 ? 'verde' : lado.balance < 0 ? 'rojo' : 'gris'
++  return (
++    <span>
++      <b className={clase}>{lado.balance > 0 ? '+' : ''}{lado.balance}</b>
++      <small> ({lado.elogios} 👍 / {lado.quejas} 👎)</small>
++    </span>
++  )
++}
++
++function Comparacion({ datos }) {
++  const c = datos.comparacion
++  const [d, o] = datos.restaurantes
++  return (
++    <div className="informe">
++      <Encabezado icono="⚖" titulo={`${c.dueno} vs ${c.otro}`} sub="balance = elogios − quejas por aspecto" />
++      <div className={`inf-veredicto ${c.ganador ? (c.ganador === c.dueno ? 'gana' : 'pierde') : 'parejo'}`}>
++        {c.ganador ? '🏆 ' : '⚖ '}{c.veredicto}
++      </div>
++      <Resumen texto={datos.resumen} />
++      <BarraSentimiento porcentajes={d.porcentajes} etiqueta={d.nombre} />
++      <BarraSentimiento porcentajes={o.porcentajes} etiqueta={o.nombre} />
++      <Leyenda />
++      <Avisos avisos={datos.avisos} />
++
++      <div className="inf-seccion">
++        <h3>Por aspecto</h3>
++        <table className="inf-tabla">
++          <thead><tr><th>Aspecto</th><th>{c.dueno}</th><th>{c.otro}</th><th>Mejor</th></tr></thead>
++          <tbody>
++            {c.filas.map((f) => (
++              <tr key={f.aspecto} className={f.foco ? 'foco' : ''}>
++                <td>{f.nombre}{f.foco && <span className="inf-insignia">★</span>}</td>
++                <td><Balance lado={f.dueno} /></td>
++                <td><Balance lado={f.otro} /></td>
++                <td>{MEJOR[f.mejor](c)}</td>
++              </tr>
++            ))}
++          </tbody>
++        </table>
++      </div>
++
++      <div className="inf-columnas">
++        <Hallazgos titulo={`🟢 Donde usted gana`} items={c.ventajas} tono="elogio" vacio="Ningún aspecto con ventaja clara." />
++        <Hallazgos titulo={`🔴 Donde ${c.otro} es mejor`} tono="queja" vacio="Ningún aspecto con desventaja clara."
++          items={c.desventajas.map((x) => ({
++            ...x, nombre: `${x.nombre} · ${x.evidencia === 'elogios_otro' ? `lo que elogian de ${c.otro}` : 'sus quejas'}`,
++          }))} />
++      </div>
++      <div className="inf-columnas uno">
++        <Hallazgos titulo={`🔴 Principales quejas de ${c.dueno}`} items={datos.quejas} tono="queja"
++          vacio="No hay quejas respaldadas por al menos dos reseñas." />
++      </div>
++      <Plan plan={datos.plan} />
++    </div>
++  )
++}
++
++function Parcial({ datos }) {
++  return (
++    <div className="informe">
++      <Encabezado icono="🍽" titulo={datos.restaurantes.map((r) => r.nombre).join(' vs ')} sub="informe parcial" />
++      {datos.restaurantes.map((r) => (
++        <BarraSentimiento key={r.id} porcentajes={r.porcentajes}
++          etiqueta={datos.restaurantes.length > 1 ? r.nombre : undefined} />
++      ))}
++      <Leyenda />
++      <Avisos avisos={datos.avisos} />
++      <div className="inf-parcial">ℹ {datos.mensaje}</div>
++    </div>
++  )
++}
+diff --git a/frontend/src/index.css b/frontend/src/index.css
+index 2bc2339..93a4cac 100644
+--- a/frontend/src/index.css
++++ b/frontend/src/index.css
+@@ -62,3 +62,108 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
+ .tarjeta.restaurante p { margin: 4px 0; }
+ .tarjeta.resena { border-left: 4px solid #ccc; padding: 12px 16px; margin-top: 10px; }
+ .tarjeta.resena p { margin: 4px 0; }
++
++/* Pestaña «Agente» (proyecto final) */
++.agente .tarjeta:first-child { margin-top: 0; }
++.chat { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
++.burbuja { padding: 12px 16px; border-radius: 12px; max-width: 100%; overflow-x: auto; }
++.burbuja.dueno { align-self: flex-end; max-width: 75%; background: #4c6ef5; color: #fff; border-bottom-right-radius: 4px; white-space: pre-wrap; }
++.burbuja.agente { align-self: flex-start; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border-bottom-left-radius: 4px; width: 100%; }
++.burbuja.agente.error { border-left: 4px solid #b42318; background: #fff6f5; }
++.burbuja.agente.parcial { border-left: 4px solid #f59f00; }
++.burbuja.progreso { color: #555; width: auto; }
++.girando { display: inline-block; animation: girar 1s linear infinite; }
++@keyframes girar { to { transform: rotate(360deg); } }
++.markdown h1 { font-size: 1.25rem; margin: 0 0 8px; }
++.markdown h2 { font-size: 1.05rem; margin: 16px 0 6px; }
++.markdown p { margin: 6px 0; }
++.markdown blockquote { margin: 6px 0; padding: 6px 12px; background: #fff8e1; color: #8a6100; border-radius: 6px; }
++.markdown blockquote p { margin: 0; }
++.markdown ol, .markdown ul { padding-left: 22px; margin: 6px 0; }
++.markdown li { margin-bottom: 6px; }
++.markdown table { margin-top: 6px; }
++.opciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
++.detalle { margin-top: 10px; font-size: 0.85rem; color: #555; }
++.detalle summary { cursor: pointer; color: #4c6ef5; }
++.detalle dl { margin: 8px 0 0; display: grid; gap: 4px; }
++.detalle dl div { display: grid; grid-template-columns: 125px 1fr; gap: 8px; }
++.detalle dt { font-weight: 600; color: #333; }
++.detalle dd { margin: 0; word-break: break-word; }
++.caja-mensaje { position: sticky; bottom: 0; background: #f5f6f8; padding-top: 8px; }
++.contador.excedido { color: #b42318; font-weight: 600; }
++.separador { flex: 1; }
++.chip:disabled { opacity: 0.5; cursor: not-allowed; }
++
++/* Informe visual del agente (InformeAgente.jsx)
++   rojo = quejas · verde = fortalezas · azul = plan · amarillo = avisos */
++.rojo { color: #d64545; }
++.verde { color: #2f9e5b; }
++.azul { color: #364fc7; }
++.gris { color: #8a8f98; }
++.burbuja.agente.con-informe { padding: 18px 20px; }
++.informe h3 { margin: 0 0 10px; font-size: 1rem; }
++.inf-encabezado { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
++.inf-encabezado h2 { margin: 0; font-size: 1.3rem; }
++.inf-sub { color: #888; font-size: 0.85rem; }
++.inf-resumen { background: #eef1ff; border-left: 4px solid #4c6ef5; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
++.inf-resumen strong { color: #364fc7; font-size: 0.85rem; }
++.inf-resumen p { margin: 4px 0 0; font-size: 1rem; line-height: 1.5; }
++.inf-sentimiento { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; margin: 6px 0; }
++.inf-sent-etiqueta { font-weight: 600; font-size: 0.9rem; min-width: 150px; }
++.inf-barra { grid-column: -2 / -1; display: flex; height: 28px; border-radius: 8px; overflow: hidden; background: #eee; }
++.inf-barra div { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 0.85rem; }
++.inf-avisos { margin: 12px 0; display: grid; gap: 6px; }
++.inf-avisos div { background: #fff8e1; color: #8a6100; border-radius: 8px; padding: 6px 12px; font-size: 0.88rem; }
++.inf-seccion { margin-top: 20px; }
++.inf-aspectos-cabecera { display: flex; justify-content: space-between; align-items: baseline; }
++.inf-aspectos-cabecera span { font-size: 0.8rem; }
++.inf-aspecto { display: grid; grid-template-columns: 170px 1fr 1fr; align-items: center; gap: 0; padding: 5px 6px; border-radius: 6px; }
++.inf-aspecto.foco { background: #fff8e1; }
++.inf-aspecto-nombre { font-weight: 600; font-size: 0.92rem; }
++.inf-insignia { margin-left: 6px; background: #ffe066; color: #6b4e00; border-radius: 999px; padding: 1px 7px; font-size: 0.7rem; font-weight: 600; }
++.inf-lado { display: flex; align-items: center; gap: 6px; height: 18px; }
++.inf-lado.izquierda { justify-content: flex-end; border-right: 2px solid #ccc; padding-right: 0; }
++.inf-lado.derecha { justify-content: flex-start; }
++.inf-tira { height: 16px; min-width: 0; }
++.inf-tira.queja { background: #d64545; border-radius: 4px 0 0 4px; }
++.inf-tira.elogio { background: #2f9e5b; border-radius: 0 4px 4px 0; }
++.inf-lado .num { font-weight: 700; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
++.inf-sin-datos { grid-column: 2 / 4; color: #999; font-style: italic; font-size: 0.85rem; }
++.inf-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
++.inf-columnas.uno { grid-template-columns: 1fr; }
++.inf-hallazgo { border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
++.inf-hallazgo.queja { background: #fdf0f0; border-left: 4px solid #d64545; }
++.inf-hallazgo.elogio { background: #eefaf2; border-left: 4px solid #2f9e5b; }
++.inf-hallazgo-cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
++.inf-contador { font-size: 0.75rem; background: #fff; border-radius: 999px; padding: 1px 8px; color: #555; }
++.inf-hallazgo q { display: block; font-style: italic; color: #444; font-size: 0.88rem; margin: 3px 0; }
++.inf-hallazgo q::before { content: '«'; } .inf-hallazgo q::after { content: '»'; }
++.inf-accion { display: grid; grid-template-columns: 34px 1fr; gap: 10px; background: #f4f6ff; border-left: 4px solid #4c6ef5; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
++.inf-numero { width: 28px; height: 28px; border-radius: 50%; background: #4c6ef5; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
++.inf-accion-aspecto { font-weight: 700; color: #364fc7; }
++.inf-accion p { margin: 4px 0; line-height: 1.45; }
++.inf-accion details { font-size: 0.85rem; color: #666; }
++.inf-accion summary { cursor: pointer; color: #4c6ef5; }
++.inf-veredicto { border-radius: 8px; padding: 10px 14px; font-weight: 600; margin-bottom: 12px; }
++.inf-veredicto.gana { background: #eefaf2; color: #1e7a3d; }
++.inf-veredicto.pierde { background: #fdf0f0; color: #b42318; }
++.inf-veredicto.parejo { background: #f1f3f5; color: #444; }
++.inf-tabla td, .inf-tabla th { padding: 7px 8px; }
++.inf-tabla tr.foco { background: #fff8e1; }
++.inf-medalla { border-radius: 999px; padding: 2px 9px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
++.inf-medalla.verde { background: #eefaf2; }
++.inf-medalla.rojo { background: #fdf0f0; }
++.inf-medalla.gris { background: #f1f3f5; }
++.inf-parcial { background: #fff4e6; color: #8a4b00; border-radius: 8px; padding: 10px 14px; margin-top: 12px; }
++.opciones-ambiguo p { margin: 0 0 8px; }
++.opcion { display: flex; align-items: center; gap: 10px; text-align: left; border: 2px solid #dbe4ff; background: #fff; border-radius: 10px; padding: 10px 14px; cursor: pointer; font: inherit; min-width: 220px; }
++.opcion:hover:not(:disabled) { border-color: #4c6ef5; background: #f4f6ff; }
++.opcion:disabled { opacity: 0.6; cursor: default; }
++.opcion small { display: block; color: #777; }
++.opcion-numero { width: 26px; height: 26px; border-radius: 50%; background: #4c6ef5; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
++.burbuja.progreso div { margin: 3px 0; font-size: 0.9rem; }
++.burbuja.progreso .hecho { color: #2f9e5b; }
++.burbuja.progreso .actual { color: #364fc7; font-weight: 600; }
++.burbuja.progreso .pendiente { color: #aaa; }
++.icono-error { float: left; margin-right: 8px; font-size: 1.1rem; }
++@media (max-width: 640px) { .inf-aspecto { grid-template-columns: 110px 1fr 1fr; } .inf-sent-etiqueta { min-width: 0; } }
+diff --git a/frontend/vite.config.js b/frontend/vite.config.js
+index a6c03f7..4d98af4 100644
+--- a/frontend/vite.config.js
++++ b/frontend/vite.config.js
+@@ -10,6 +10,8 @@ export default defineConfig({
+         target: 'http://127.0.0.1:8000',
+         rewrite: (ruta) => ruta.replace(/^\/api/, ''),
+       },
++      // Agente «Analista de reputación» del proyecto final (API en :8001)
++      '/agente': { target: 'http://127.0.0.1:8001' },
+     },
+   },
+ })
