@@ -28,6 +28,12 @@ Foco = Literal[
 Aspecto = Literal["comida", "atencion", "precio", "demora", "ambiente", "limpieza"]
 ASPECTOS: tuple[Aspecto, ...] = ("comida", "atencion", "precio", "demora", "ambiente", "limpieza")
 
+# Cómo se escribe cada aspecto en los textos para el dueño
+NOMBRE_ASPECTO: dict[Aspecto, str] = {
+    "comida": "comida", "atencion": "atención", "precio": "precio",
+    "demora": "demora", "ambiente": "ambiente", "limpieza": "limpieza",
+}
+
 # Ruta que decide el modelo en la fase 1: pedir la herramienta o responder con texto
 Ruta = Literal["analizar_reputacion", "respuesta_directa"]
 
