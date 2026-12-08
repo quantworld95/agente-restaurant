@@ -12,6 +12,7 @@ aspecto: una reseña positiva puede traer una queja de precio, y una negativa un
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import time
 from dataclasses import dataclass, field
 from typing import Any
@@ -179,3 +180,33 @@ def _a_resultado(tarea: Tarea, valor: ResultadoExtractor | BaseException) -> Res
             error=f"{type(valor).__name__}: {valor}",
         )
     return valor
+
+
+class CacheExtraccion:
+    """Guarda lo que extrajeron los seis extractores de cada restaurante mientras el proceso vive.
+
+    Volver a preguntar por el mismo restaurante (por ejemplo, con otro foco) reutiliza la
+    extracción: misma tabla, sin gastar llamadas y sin la pequeña variación entre ejecuciones.
+    La clave es el id + una huella del texto de las reseñas: si cambian, se extrae de nuevo.
+    Solo se guarda una extracción completa (si algún extractor falló, se reintenta la próxima vez).
+    Es una caché de cálculo; la conversación sigue viajando con el frontend.
+    """
+
+    def __init__(self) -> None:
+        self._guardadas: dict[tuple[int, str], list[ResultadoExtractor]] = {}
+
+    @staticmethod
+    def clave(datos: ResenasClasificadas) -> tuple[int, str]:
+        huella = hashlib.sha256(formatear_resenas(datos).encode("utf-8")).hexdigest()[:16]
+        return datos.restaurante.id, huella
+
+    def obtener(self, datos: ResenasClasificadas) -> list[ResultadoExtractor] | None:
+        return self._guardadas.get(self.clave(datos))
+
+    def guardar(self, datos: ResenasClasificadas, resultados: list[ResultadoExtractor]) -> None:
+        propios = [r for r in resultados if r.id_restaurante == datos.restaurante.id]
+        if len(propios) == len(ASPECTOS) and not any(r.error for r in propios):
+            self._guardadas[self.clave(datos)] = propios
+
+    def __len__(self) -> int:
+        return len(self._guardadas)

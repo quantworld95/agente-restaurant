@@ -14,7 +14,7 @@ puede: entender las reseñas, proponer acciones y redactar.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Literal
 
 from comun import Traza, texto_de
@@ -22,7 +22,7 @@ from agente import config, plantilla
 from agente.agregador import TablaAspectos, armar_tablas
 from agente.cadena import Cadena, Compuerta, Contexto, Eslabon, Veredicto
 from agente.compuertas import Hallazgo, ResultadoVerificacion, verificar_hallazgos
-from agente.extractores import PanelExtractores, ResultadoPanel
+from agente.extractores import CacheExtraccion, PanelExtractores, ResultadoExtractor, ResultadoPanel
 from agente.modelos_reputacion import ASPECTOS, NOMBRE_ASPECTO, Accion, Aspecto, Foco, PlanAccion
 from agente.servicio_sentimiento import ResenasClasificadas, normalizar_nombre
 
@@ -51,8 +51,24 @@ class EntradaCadena:
 
 @dataclass
 class Extraccion:
-    panel: ResultadoPanel
+    panel: ResultadoPanel           # solo lo que se extrajo en esta ejecución
     tablas: list[TablaAspectos]
+    desde_cache: list[str] = field(default_factory=list)  # restaurantes que no se volvieron a extraer
+
+    def __str__(self) -> str:  # lo que muestra la traza
+        lineas = [
+            f"{t.nombre}: " + ", ".join(
+                f"{NOMBRE_ASPECTO[a]} {f.n_quejas}q/{f.n_elogios}e" for a, f in t.filas.items()
+            )
+            for t in self.tablas
+        ]
+        p = self.panel
+        lineas.append(
+            f"{len(p.resultados)} extractores en {p.segundos:.1f} s (en serie serían {p.suma_individual:.1f} s)"
+            + (f" · {len(p.fallidos)} fallidos" if p.fallidos else "")
+            + (f" · desde caché: {', '.join(self.desde_cache)}" if self.desde_cache else "")
+        )
+        return "\n".join(lineas)
 
 
 @dataclass(frozen=True)
@@ -124,6 +140,15 @@ class Priorizacion:
     @property
     def tipo_plan(self) -> Literal["queja", "desventaja", "elogio", "ninguno"]:
         return self.problemas[0].tipo if self.problemas else "ninguno"
+
+    def __str__(self) -> str:  # lo que muestra la traza
+        def lista(hallazgos: list[Hallazgo]) -> str:
+            return ", ".join(f"{NOMBRE_ASPECTO[h.aspecto]} ({h.n})" for h in hallazgos) or "—"
+
+        texto = f"quejas: {lista(self.quejas)} · fortalezas: {lista(self.fortalezas)}"
+        if c := self.comparacion:
+            texto += f" · mejor {c.otro} en: {', '.join(NOMBRE_ASPECTO[a] for a in c.desventajas) or '—'}"
+        return texto + f" · el plan ataca ({self.tipo_plan}): {', '.join(p.id for p in self.problemas) or '—'}"
 
 
 # ============================================================ ② priorizar
@@ -363,15 +388,32 @@ async def redactar_resumen(cliente: Any, entrada: EntradaCadena, prior: Prioriza
 # ================================================================ la cadena
 
 
-def construir_cadena(cliente: Any, traza: Traza | None = None) -> Cadena:
+async def extraer(
+    panel: PanelExtractores, restaurantes: list[ResenasClasificadas], cache: CacheExtraccion | None = None
+) -> Extraccion:
+    """Paso 1: los extractores en paralelo, salvo para los restaurantes que ya están en la caché."""
+    previos: list[ResultadoExtractor] = []
+    desde_cache: list[str] = []
+    faltan: list[ResenasClasificadas] = []
+    for datos in restaurantes:
+        if cache is not None and (guardados := cache.obtener(datos)) is not None:
+            previos += guardados
+            desde_cache.append(datos.restaurante.nombre)
+        else:
+            faltan.append(datos)
+
+    resultado = await panel.extraer(faltan) if faltan else ResultadoPanel([], 0.0, en_serie=False)
+    if cache is not None:
+        for datos in faltan:
+            cache.guardar(datos, resultado.resultados)
+    tablas = armar_tablas(restaurantes, previos + resultado.resultados)
+    return Extraccion(resultado, tablas, desde_cache)
+
+
+def construir_cadena(cliente: Any, traza: Traza | None = None, cache: CacheExtraccion | None = None) -> Cadena:
     """Arma la cadena del Analista. Los nombres de los pasos son las claves del contexto."""
     panel = PanelExtractores(cliente)
     rapido, cerebro = cliente.config.modelo_rapido, cliente.config.modelo
-
-    async def extraer(ctx: Contexto) -> Extraccion:
-        restaurantes = ctx["entrada"].restaurantes
-        resultado = await panel.extraer(restaurantes)
-        return Extraccion(resultado, armar_tablas(restaurantes, resultado.resultados))
 
     def hallazgos(ctx: Contexto) -> Veredicto:
         v = verificar_hallazgos(ctx["extraer"].tablas, ctx["entrada"].foco)
@@ -379,7 +421,8 @@ def construir_cadena(cliente: Any, traza: Traza | None = None) -> Cadena:
 
     return Cadena(
         [
-            Eslabon("extraer", extraer, modelo=f"{rapido} ×6 por restaurante"),
+            Eslabon("extraer", lambda ctx: extraer(panel, ctx["entrada"].restaurantes, cache),
+                    modelo=f"{rapido} ×6 por restaurante"),
             Compuerta("hallazgos", hallazgos),
             Eslabon("priorizar", lambda ctx: priorizar(ctx["entrada"], ctx["hallazgos"])),
             Eslabon("plan", lambda ctx: proponer_plan(cliente, ctx["entrada"], ctx["priorizar"]), modelo=cerebro),
@@ -391,7 +434,12 @@ def construir_cadena(cliente: Any, traza: Traza | None = None) -> Cadena:
     )
 
 
-async def ejecutar_cadena(cliente: Any, entrada: EntradaCadena, traza: Traza | None = None) -> plantilla.Informe:
+async def ejecutar_cadena(
+    cliente: Any,
+    entrada: EntradaCadena,
+    traza: Traza | None = None,
+    cache: CacheExtraccion | None = None,
+) -> plantilla.Informe:
     """Corre la cadena y devuelve el informe: completo, o parcial si una compuerta la detuvo."""
-    resultado = await construir_cadena(cliente, traza).ejecutar(entrada)
+    resultado = await construir_cadena(cliente, traza, cache).ejecutar(entrada)
     return plantilla.armar_informe(entrada, resultado)
