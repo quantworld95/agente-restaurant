@@ -22,6 +22,21 @@ pip install -r requirements.txt
 copy .env.example .env            # y pega tu llave en ANTHROPIC_API_KEY
 ```
 
+## Uso por consola
+
+Con la API de sentimiento del primer parcial corriendo (`python -m uvicorn api.main:app` en ese
+proyecto):
+
+```bash
+python main.py                                    # demo: conversación con los casos del PLAN
+python main.py "¿Cómo está Mangos Restaurante?"   # una consulta
+python main.py --chat                             # conversación libre (Enter vacío para salir)
+python main.py --sin-traza                        # solo las respuestas, sin los pasos
+```
+
+Cada consulta deja una línea en `salidas/ejecuciones.jsonl` (ruta, API, pasos, compuertas, costo
+y errores), también las que fallan.
+
 ## Pruebas
 
 ```bash
