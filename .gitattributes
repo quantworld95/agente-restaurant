@@ -1,0 +1,2 @@
+# El parche debe guardarse tal cual: si git cambia sus fines de línea, git apply falla
+*.patch -text
