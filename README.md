@@ -16,7 +16,8 @@ Patrones: **Tool use**, **Prompt chaining** y **Paralelización**. El diseño co
 ## Proyecto base
 
 El agente se apoya en el proyecto del primer parcial, del que usa la API de sentimiento y el
-frontend:
+frontend. El repositorio `pauldev-ux/analisis-sentimiento-resenas` contiene el proyecto
+`sentimientoAnalisisv6` (el análisis de sentimiento del primer parcial):
 
 | | |
 |---|---|
