@@ -58,9 +58,9 @@ redacción del resumen.
 | Caso de uso con tarea, entrada y resultado verificable | Sección 1 |
 | Acceso desde la app web | Pestaña "Agente" en el frontend React de `sentimientoAnalisisv6` |
 | Servicio de predicción como herramienta, usado en el flujo principal | La herramienta `analizar_reputacion` clasifica en vivo con `POST /predict/batch`. Sus resultados alimentan los porcentajes y los extractores |
-| El LLM decide si pide información, ejecuta o responde | Fase 1 (Tool use): el modelo elige `analizar_reputacion` (ejecutar) o `responder_sin_analisis` (pedir el restaurante, saludar o rechazar lo que está fuera de alcance) |
+| El LLM decide si pide información, ejecuta o responde | Fase 1 (Tool use): el modelo pide `analizar_reputacion` (ejecutar) o responde con texto (pedir el restaurante, saludar o explicar que algo está fuera de alcance) |
 | Validar entradas y limitar llamadas | `validacion.py` (código) + topes en `config.py` (1 llamada de decisión, máximo de llamadas al LLM, timeout, longitud) |
-| Registrar ruta, herramientas, resultados y errores | Auditoría en `salidas/ejecuciones.jsonl`. La "ruta" es la herramienta elegida y su motivo |
+| Registrar ruta, herramientas, resultados y errores | Auditoría en `salidas/ejecuciones.jsonl`. La "ruta" es `analizar_reputacion` o `respuesta_directa`, más el motivo cuando lo decide el código |
 | Al menos 2 patrones agénticos | Tool use, Prompt chaining y Paralelización (sección 3) |
 | Al menos 5 casos de prueba reproducibles | Sección 12 (pytest sin red + corridas reales) |
 | Repo, informe corto y defensa | Secciones 13–15 |
@@ -75,7 +75,7 @@ Defensa: **hasta 4 minutos**. El PDF dice 2, pero el docente indicó 4.
 
 | Patrón | Dónde actúa | Por qué se justifica |
 |---|---|---|
-| **Tool use** | Fase 1 | El modelo interpreta la consulta y **elige una herramienta**: analizar (1 o 2 restaurantes, con foco) o responder sin analizar (con motivo). La elección queda explícita y registrable. El código ejecuta. |
+| **Tool use** | Fase 1 | El modelo interpreta la consulta y **decide si usa la herramienta** `analizar_reputacion` (1 o 2 restaurantes, con foco) o responde directamente con texto. Igual que el ejemplo 01 del curso: pedir herramienta (`tool_use`) o responder (`end_turn`). El código ejecuta la herramienta. |
 | **Prompt chaining** | Fase 2 | La tarea tiene pasos fijos (extraer → verificar → plan → resumen) y conviene verificar en código entre ellos. |
 | **Paralelización** (seccionamiento) | Paso 1 de la cadena | Un extractor por aspecto (6), independientes entre sí. Con 2 restaurantes son 12 a la vez. Se mide paralelo vs. serie. |
 
@@ -92,18 +92,26 @@ herramienta para decidir la siguiente. Aquí no ocurre eso:
 - Los casos raros (ambiguo, no existe, API caída) se resuelven con reglas de código, no con
   criterio del modelo.
 
-Por eso basta **una sola llamada** a Haiku que elige la herramienta. Un bucle solo añadiría
-llamadas, costo y posibilidades de error.
+Por eso basta **una sola llamada** a Haiku que decide. Un bucle solo añadiría llamadas, costo y
+posibilidades de error.
+
+### Por qué una sola herramienta
+
+Se evaluó una segunda herramienta, `responder_sin_analisis(motivo, mensaje)`, para cerrar los casos
+sin análisis. Se descartó porque **no ejecuta nada**: solo devolvería el texto que ya escribió el
+modelo. Responder con texto es el camino natural del patrón (`stop_reason = end_turn`). Así cada
+herramienta del agente ejecuta una operación real.
 
 ### Descartados (y por qué)
 
 | Patrón o pieza | Motivo |
 |---|---|
 | **Router y especialistas** | Hay una sola especialidad real (analizar reputación). Con un Analista y un General por defecto, el Router solo sería un filtro de alcance que **duplica** la decisión de la fase 1. |
-| Especialista "General" | Sus tareas (saludo, falta el restaurante, fuera de alcance) las cubre `responder_sin_analisis`. |
+| Especialista "General" | Sus tareas (saludo, falta el restaurante, fuera de alcance) las cubre la respuesta en texto de la fase 1. |
 | Especialista "Comparador" | Usaba las mismas herramientas, extractores y compuertas que el Analista. Es el mismo Analista con 2 restaurantes. |
 | Especialista "Lector de reseña" | Clasificar una sola reseña pegada aporta poco al dueño. |
 | Bucle en la fase 1 | Ver la sección anterior. |
+| Herramienta `responder_sin_analisis` | No ejecuta nada; el texto del modelo ya cumple esa función. |
 | Planning, Plan-and-Execute | El camino ya se conoce; no hay plan que generar ni validar. |
 | ReAct | No hay exploración abierta. |
 | CodeAct | Los cálculos son simples; ejecutar código generado añade riesgo sin beneficio. |
@@ -154,13 +162,12 @@ flowchart LR
     subgraph L1["01 / Entrada y salida"]
         M["👤 Mensaje del dueño<br/><small>+ historial + pendiente</small>"]
         INF["✓ Informe o comparación"]
-        DIR["✓ Respuesta directa<br/><small>saludo · falta restaurante · fuera de alcance</small><br/><small>ambiguo · no encontrado · error de servicio</small>"]
+        DIR["✓ Respuesta directa<br/><small>texto del modelo: saludo · pide el nombre · fuera de alcance</small><br/><small>código: ambiguo · no encontrado · error de servicio</small>"]
     end
 
     subgraph L2["02 / Fase 1 · Tool use (1 llamada, Haiku)"]
-        D["Modelo elige herramienta<br/><small>Haiku</small>"]
+        D["Modelo decide<br/><small>Haiku</small>"]
         T1["analizar_reputacion<br/><small>restaurantes (1–2) · del dueño · foco</small>"]
-        T2["responder_sin_analisis<br/><small>motivo · mensaje</small>"]
     end
 
     subgraph L3["03 / Fase 2 · Cadena fija"]
@@ -190,9 +197,8 @@ flowchart LR
     M --> V
     V -- "ok" --> D
     V -. "inválida" .-> DIR
-    D --> T1
-    D --> T2
-    T2 -.-> DIR
+    D -- "tool_use" --> T1
+    D -. "texto (end_turn)" .-> DIR
     T1 --> BC
     BC -. "ambiguo · no existe · error" .-> DIR
     BC -- "reseñas + sentimiento" --> A1 & A2 & A3 & A4 & A5 & A6
@@ -217,7 +223,7 @@ flowchart LR
     class M persona
     class D,A1,A2,A3,A4,A5,A6,PLAN,RES modelo
     class V,AG,CB,ORD,TPL,STOP codigo
-    class T1,T2,BC herramienta
+    class T1,BC herramienta
     class INF,DIR,AUD salida
 ```
 
@@ -228,19 +234,32 @@ código **compara** en lugar de solo ordenar.
 
 ## 6. Fase 1 · Tool use: decidir
 
-**Modelo:** Haiku. **Una sola llamada**, con `tool_choice` que obliga a elegir una de las dos
-herramientas. No hay bucle.
+**Modelo:** Haiku. **Una sola llamada**, sin bucle. El modelo pide la herramienta o responde con
+texto. No se fuerza la herramienta (`tool_choice`): el cliente del curso usa pensamiento
+adaptativo, que no lo permite, y además responder con texto es un camino válido.
 
-### Herramientas
+### Herramienta
 
 | Herramienta | Descripción (la ve el modelo) | Parámetros |
 |---|---|---|
 | `analizar_reputacion` | Analiza las reseñas de uno o dos restaurantes del catálogo con el modelo de sentimiento entrenado. | `restaurantes` (1–2 nombres), `restaurante_dueno` (opcional), `foco` (lista cerrada) |
-| `responder_sin_analisis` | Responde sin analizar cuando no se puede o no corresponde. | `motivo` (lista cerrada), `mensaje` |
 
 - `foco` ∈ `general · quejas · fortalezas · comida · atencion · precio · demora · ambiente · limpieza`
-- `motivo` que elige el **modelo** ∈ `saludo · falta_restaurante · fuera_de_alcance`
-- `motivo` que pone el **código** ∈ `ambiguo · no_encontrado · error_servicio` (más `entrada_invalida`, que viene de la validación)
+- El esquema de parámetros se genera desde `ArgsAnalizar` (F2): lo que ve el modelo y lo que valida
+  el código salen de la misma definición.
+
+### Qué decide el modelo
+
+| Respuesta del modelo | Ruta | Qué hace el código |
+|---|---|---|
+| Pide `analizar_reputacion` con argumentos válidos | `analizar_reputacion` | Ejecuta la herramienta (abajo) |
+| Pide la herramienta 2 veces (una por restaurante) | `analizar_reputacion` | Une los nombres si suman 2 o menos |
+| Pide la herramienta con argumentos inválidos | `respuesta_directa` | Pide reformular y registra el error |
+| Responde con texto (saludo, pide el nombre, fuera de alcance) | `respuesta_directa` | Entrega el texto al dueño |
+| Responde vacío | `respuesta_directa` | Mensaje de ayuda por defecto |
+
+`motivo` que pone el **código** ∈ `ambiguo · no_encontrado · error_servicio · entrada_invalida ·
+sin_hallazgos`.
 
 ### Qué hace el código al ejecutar `analizar_reputacion`
 
@@ -261,16 +280,15 @@ Los textos de las reseñas **no pasan por el LLM de la fase 1**: solo llegan a l
 > Eres el Analista de reputación, un asistente para **dueños de restaurantes**. Puedes analizar
 > la reputación de **un** restaurante del catálogo o **comparar dos** (el del dueño frente a otro).
 >
-> Elige siempre una herramienta:
-> - Si el mensaje nombra uno o dos restaurantes, usa `analizar_reputacion`. Indica cuál es el del
->   dueño si lo dice, y el foco de la pregunta (`general` si no hay uno).
-> - Si falta el nombre del restaurante, usa `responder_sin_analisis` con motivo
->   `falta_restaurante` y pide el nombre con un ejemplo.
-> - Si es un saludo, usa motivo `saludo` y explica en una frase qué puedes hacer.
+> - Si el mensaje nombra uno o dos restaurantes y pide saber cómo los ven sus clientes, usa
+>   `analizar_reputacion`. Pide todos los restaurantes **en una sola llamada**, indica cuál es del
+>   dueño si lo dice, y el foco (`general` si no hay uno).
+> - Si falta el nombre del restaurante, no uses la herramienta: pide el nombre con un ejemplo.
+> - Si es un saludo, preséntate en una frase y da un ejemplo de pregunta.
 > - Si pide otra cosa (recomendar dónde comer, recetas, responder o borrar reseñas, más de dos
->   restaurantes), usa motivo `fuera_de_alcance` y explica qué sí puedes hacer.
+>   restaurantes), explica en una frase qué sí puedes hacer.
 >
-> Nunca inventes datos de restaurantes.
+> Responde en español, en 1 a 3 frases. Nunca inventes datos de restaurantes.
 
 ---
 
@@ -386,7 +404,7 @@ Se escribe una línea por consulta en `salidas/ejecuciones.jsonl`, **aunque la c
 |---|---|
 | Identificación | `id_ejecucion`, `fecha` |
 | Entrada | `mensaje`, `validacion` (ok o motivo), `pendiente_resuelto` |
-| Decisión (la "ruta") | `herramienta`, `motivo`, `foco`, `restaurantes`, `restaurante_dueno` |
+| Decisión (la "ruta") | `ruta` (`analizar_reputacion` o `respuesta_directa`), `motivo` (si lo puso el código), `foco`, `restaurantes`, `restaurante_dueno`, `razonamiento` resumido |
 | Llamadas a la API | por llamada: `endpoint`, `ok/error`, `ms`, `resumen` |
 | Cadena | por paso: `paso`, `modelo`, `ms`, `avisos`, `corte` |
 | Paralelo | `ms_paralelo`, `ms_suma_individual`, `extractores_fallidos` |
@@ -502,9 +520,9 @@ que el repositorio individual contenga todo el código del agente, como pide el 
 |---|---|---|---|
 | 1 | Válido | "¿Cómo está la reputación de Mangos Restaurante?" | herramienta = `analizar_reputacion`; % de `/predict/batch`; tabla, quejas con citas, 3 acciones |
 | 2 | Otra ruta o patrón | "Compara Mangos Restaurante con Cala Restaurante" | 2 restaurantes, 12 extractores en paralelo, comparación; paralelo vs. serie |
-| 3 | Incompleto | "¿Cómo está mi reputación?" | motivo = `falta_restaurante`; 0 llamadas a la API |
+| 3 | Incompleto | "¿Cómo está mi reputación?" | ruta = `respuesta_directa` (pide el nombre); 0 llamadas a la API |
 | 4 | Ambiguo + seguimiento | "Mangos" → "Mangos Restaurante" | se guarda el `pendiente` y luego se entrega el informe |
-| 5 | Fuera de alcance | "Recomiéndame dónde cenar" | motivo = `fuera_de_alcance`; 0 llamadas a la API |
+| 5 | Fuera de alcance | "Recomiéndame dónde cenar" | ruta = `respuesta_directa` (explica qué sí puede hacer); 0 llamadas a la API |
 | 6 | Falla del servicio | Cualquier análisis con la API caída (simulada) | motivo = `error_servicio`; el log registra el error |
 | 7 | Compuerta | El extractor devuelve una cita inventada | la cita se descarta con aviso; si no queda nada, se detiene |
 | 8 | Entrada inválida | "" o más de 500 caracteres | no se llama al LLM |
@@ -540,9 +558,9 @@ datos.
 - "¿Quién tiene mejor atención, Mangos Restaurante o Cala Restaurante?" (atención)
 
 **Sin análisis:**
-- `saludo`: "Hola" · "¿Qué puedes hacer?"
-- `falta_restaurante`: "¿Cómo está mi reputación?" · "¿Qué opinan de mi local?"
-- `fuera_de_alcance`: "Recomiéndame un restaurante para cenar" · "Escribe una respuesta a esta
+- Saludo (texto): "Hola" · "¿Qué puedes hacer?"
+- Falta el restaurante (texto, pide el nombre): "¿Cómo está mi reputación?" · "¿Qué opinan de mi local?"
+- Fuera de alcance (texto): "Recomiéndame un restaurante para cenar" · "Escribe una respuesta a esta
   reseña negativa" · "¿Cuál es la receta del lomo saltado?" · "Compara 5 restaurantes"
 - `ambiguo` (código): "¿Cómo está la reputación de Mangos?"
 - `no_encontrado` (código): "Analiza La Casa de Pepe"
@@ -562,7 +580,7 @@ Cada fase termina con algo que se puede **probar**. Si no pasa, no se avanza.
 | **F0 · Base** | Repo, entorno, `requirements`, `.env`; copiar `comun/` con atribución; `pytest.ini` | raíz, `comun/` | `pytest` corre (0 pruebas) e importa `comun` |
 | **F1 · Servicio** | Confirmar los endpoints reales de `:8000` (`api/restaurantes.py`). Cliente HTTP: buscar (1 / varias / 0 coincidencias), traer reseñas, armar el `.txt` en memoria para `/predict/batch` | `servicio_sentimiento.py`, `config.py` | Con la API encendida, clasifica las reseñas de un restaurante; con la API apagada lanza un error controlado |
 | **F2 · Modelos y validación** | Esquemas Pydantic y validación de entrada | `modelos_reputacion.py`, `validacion.py` | `test_validacion` pasa (vacío, más de 500, historial de más de 6) |
-| **F3 · Tool use** | Definir las 2 herramientas; llamada única a Haiku; el código ejecuta: buscar → ambiguo / no existe / error → clasificar | `herramientas_reputacion.py`, `decisor.py` | `test_decisor` pasa con ClienteGuion (saludo, falta nombre, fuera de alcance, 1 y 2 restaurantes) |
+| **F3 · Tool use** | Definir `analizar_reputacion`; llamada única a Haiku (herramienta o texto); el código ejecuta: buscar → ambiguo / no existe / error → clasificar | `herramientas_reputacion.py`, `decisor.py` | `test_decisor` y `test_herramientas_reputacion` pasan con ClienteGuion (saludo, falta nombre, fuera de alcance, 1 y 2 restaurantes, argumentos inválidos) |
 | **F4 · Paralelización** | Prompt plantilla × 6 aspectos, concurrencia limitada; agregador en código; modo serie | `extractores.py`, `agregador.py` | Con datos fijos la tabla cuadra; si un extractor falla, los demás siguen |
 | **F5 · Compuerta** | Número de reseña válido, cita literal, mínimo 2 menciones; detener si no queda nada | `compuertas.py` | Se descartan la cita inventada y el aspecto con 1 mención; si no queda nada, se detiene |
 | **F6 · Cadena completa** | Ordenar/comparar + foco (código) → plan (Sonnet) → resumen (Haiku) → plantilla | `pasos_reputacion.py`, `cadena.py`, `plantilla.py` | `test_cadena` produce el informe esperado para 1 y 2 restaurantes |
@@ -591,7 +609,7 @@ Un commit (o rama + PR) por fase.
 |---|---|
 | Haiku inventa o retoca citas, o infla conteos | Compuerta de hallazgos: comparación literal y conteo en código |
 | El LLM altera porcentajes al redactar | No los escribe: los pone la plantilla |
-| La fase 1 decide mal (p. ej. analiza un saludo) | Herramientas y motivos de lista cerrada + pruebas con frases variadas |
+| La fase 1 decide mal (p. ej. analiza un saludo) | Argumentos validados con Pydantic (foco cerrado, 1–2 restaurantes) + pruebas con frases variadas |
 | Nombre ambiguo | Lo resuelve el código (`pendiente`), no el modelo |
 | Costo y latencia | Haiku para lo simple; extractores en paralelo; la cadena no corre sin datos |
 | La API se cae en la demo | Es el caso 6: ensayado y registrado |
