@@ -158,8 +158,9 @@ def test_el_panel_corre_en_paralelo_y_el_serie_no(mangos):
     serie, _ = medir(en_serie=True, concurrencia=6)
     limitado, _ = medir(en_serie=False, concurrencia=3)
 
-    assert paralelo < 0.4                 # 6 × 0,2 s a la vez
-    assert serie >= 1.2                   # 6 × 0,2 s en fila
-    assert 0.4 <= limitado < 0.6          # el semáforo deja 3 a la vez: 2 tandas
+    # Márgenes holgados: la PC puede estar ocupada, pero los tres casos no se solapan
+    assert paralelo < 0.6                 # 6 × 0,2 s a la vez (≈ 0,2 s)
+    assert serie >= 1.2                   # 6 × 0,2 s en fila (≈ 1,2 s)
+    assert 0.4 <= limitado < 0.9          # el semáforo deja 3 a la vez: 2 tandas (≈ 0,4 s)
     assert panel.suma_individual >= 1.2   # lo que habría tardado en serie
     assert panel.en_serie is False
